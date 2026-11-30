@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.9.4
+
+### Patch Changes
+
+- 3b96c49: Prod allow list should read 'prod' not 'production'
+
 ## 0.9.3
 
 ### Patch Changes
