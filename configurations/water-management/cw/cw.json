@@ -71,8 +71,7 @@
                     "name": "Withdraw",
                     "checkTasks": false,
                     "comment": {
-                      "label": "Explain this decision",
-                      "helpText": "Enter the reason why the customer needs to withdraw the application",
+                      "label": "Enter the reason why the customer needs to withdraw the application",
                       "mandatory": true
                     }
                   }
