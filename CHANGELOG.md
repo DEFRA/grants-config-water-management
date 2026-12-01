@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.9.5
+
+### Patch Changes
+
+- f106a08: gas config, withdrawal capability, minor content change
+
 ## 0.9.4
 
 ### Patch Changes
