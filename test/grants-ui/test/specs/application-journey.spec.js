@@ -1391,31 +1391,31 @@ test.describe('Water Management Grant application', () => {
         ).toBeVisible()
         await page
           .locator('details summary span', {
-            hasText: 'If you need to withdraw an application'
+            hasText: 'If you need to withdraw a submitted application'
           })
           .click()
         await expect(
           page.getByText(
-            'To withdraw a submitted application, email the Rural Payments service. Include the following in the email subject line (separate each item with a comma):'
+            'To withdraw a submitted application, email ruralpayments@defra.gov.uk'
           )
         ).toBeVisible()
         await expect(
-          page.getByRole('link', { name: 'email the Rural Payments service' })
+          page.getByRole('link', { name: 'ruralpayments@defra.gov.uk' })
         ).toHaveAttribute(
           'href',
-          'mailto:ruralpayments@defra.gov.uk?subject=Water%20Management%20grant%20round%203%20withdrawal%2C%20[insert%20single%20business%20identifier%20here]%2C%20[insert%20project%20reference%20number%20here]&body=I%20would%20like%20to%20withdraw%20my%20application%20for%20the%20Water%20Management%20grant%20round%203.'
+          'mailto:ruralpayments@defra.gov.uk?subject=Water%20Management%20grant%20round%203%20withdrawal%2C%20[insert%20single%20business%20identifier%20here]%2C%20[insert%20project%20reference%20number%20here]&body=I%20would%20like%20to%20withdraw%20my%20application%20for%20the%20Water%20Management%20grant%20round%203.%20The%20reason%20for%20this%20is%3A%0D%0A%0D%0A[enter%20an%20explanation%20-%20for%20example%20because%20you%20need%20to%20amend%20the%20application%20or%20made%20the%20application%20in%20error]'
         )
         await expect(
-          page.getByText('Water Management grant round 3 withdrawal', {
-            exact: true
-          })
-        ).toBeVisible()
-        await expect(
-          page.getByText('your Single Business Identifier')
+          page.getByText(
+            'replace the text in square brackets in the subject line with your SBI and project reference number',
+            {
+              exact: true
+            }
+          )
         ).toBeVisible()
         await expect(
           page.getByText(
-            'your project reference number, if you have one (For example:Water Management grant round 3 withdrawal, 234567890, WMG-123-456)'
+            'briefly explain why you want to withdraw your application in the body of the email'
           )
         ).toBeVisible()
       })
