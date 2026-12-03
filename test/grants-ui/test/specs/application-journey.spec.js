@@ -1396,14 +1396,14 @@ test.describe('Water Management Grant application', () => {
           .click()
         await expect(
           page.getByText(
-            'To withdraw a submitted application, email the Rural Payments service. Include the following in the email subject line (separate each item with a comma):'
+            'To withdraw a submitted application, ruralpayments@defra.gov.uk. Include the following in the email subject line (separate each item with a comma):'
           )
         ).toBeVisible()
         await expect(
-          page.getByRole('link', { name: 'email the Rural Payments service' })
+          page.getByRole('link', { name: 'ruralpayments@defra.gov.uk' })
         ).toHaveAttribute(
           'href',
-          'mailto:ruralpayments@defra.gov.uk?subject=Water%20Management%20grant%20round%203%20withdrawal%2C%20[insert%20single%20business%20identifier%20here]%2C%20[insert%20project%20reference%20number%20here]&body=I%20would%20like%20to%20withdraw%20my%20application%20for%20the%20Water%20Management%20grant%20round%203.'
+          'mailto:ruralpayments@defra.gov.uk?subject=Water%20Management%20grant%20round%203%20withdrawal%2C%20[insert%20single%20business%20identifier%20here]%2C%20[insert%20project%20reference%20number%20here]&body=I%20would%20like%20to%20withdraw%20my%20application%20for%20the%20Water%20Management%20grant%20round%203.%0D%0A%0D%0AReason%20for%20withdrawal%20(remove%20the%20one%20that%20does%20not%20apply):%0D%0A-%20I%20need%20to%20make%20alterations%20to%20my%20application%0D%0A-%20I%20made%20this%20application%20in%20error'
         )
         await expect(
           page.getByText('Water Management grant round 3 withdrawal', {
