@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.9.6
+
+### Patch Changes
+
+- 0bfb9ee: grants-ui config, manage applications page, withdraw info
+
 ## 0.9.5
 
 ### Patch Changes
