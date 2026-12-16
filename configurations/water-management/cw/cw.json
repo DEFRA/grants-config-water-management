@@ -80,7 +80,7 @@
             "sbi": "@.key.sbi",
             "businessName": "jsonata:@.cases[0].payload.answers.applicant.business.name",
             "applicationsCount": "jsonata:$count(@.cases)",
-            "totalGrantValue": "jsonata:'£' & $formatNumber($sum(@.cases.payload.answers.estimatedMaxGrant), '#,##0')"
+            "totalGrantValue": "jsonata:$sum(@.cases.payload.answers.estimatedMaxGrant)"
           }
         },
         "columns": {
@@ -93,9 +93,113 @@
             {
               "component": "paragraph",
               "classes": "govuk-hint govuk-!-margin-bottom-0",
-              "text": "@.applicationsCount applications, @.totalGrantValue"
+              "items": [
+                { "text": "@.applicationsCount applications, " },
+                { "text": "@.totalGrantValue", "format": "money" }
+              ]
             }
           ]
+        },
+        "group": {
+          "header": [
+            {
+              "component": "back-link",
+              "text": "Back",
+              "href": "$.listHref"
+            },
+            {
+              "component": "heading",
+              "level": 1,
+              "classes": "govuk-heading-l",
+              "text": "Check SBI $.group.key.sbi"
+            }
+          ],
+          "assignedToLabel": "Assigned to",
+          "sort": [{ "value": "@.payload.submittedAt", "order": "ascending" }],
+          "data": {
+            "caseRef": { "text": "@.caseRef", "href": "@.caseHref" },
+            "location": {
+              "easting": "@.payload.answers.projectLocated__easting",
+              "northing": "@.payload.answers.projectLocated__northing"
+            },
+            "score": { "value": "@.payload.answers.totalScore" },
+            "grant": { "value": "@.payload.answers.estimatedMaxGrant" },
+            "items": {
+              "list": "jsonata:[@.payload.answers.reservoirs.{'label': 'Reservoir', 'value': $uppercase($substring(type, 0, 1)) & $substring(type, 1) & ' lined reservoir, ' & $formatNumber(size, '#,##0') & ' m³'}, $exists(@.payload.answers.waterStorageCapacity) ? {'label': 'Storage tank', 'value': $formatNumber(@.payload.answers.waterStorageCapacity, '#,##0') & ' m³'}, $exists(@.payload.answers.waterDistributionLength) ? {'label': 'Pipework', 'value': $formatNumber(@.payload.answers.waterDistributionLength, '#,##0') & ' m'}, $count(@.payload.answers.whereWaterWillComeFrom) > 0 ? {'label': 'Water source', 'value': $join(@.payload.answers.whereWaterWillComeFrom.$lookup({'SURFACE_WATER_ABSTRACTION_FOR_STORAGE': 'Surface water abstraction for storage', 'RAINWATER_HARVESTING': 'Rainwater harvesting', 'BOREHOLE_AQUIFER': 'Borehole / aquifer', 'SOMETHING_ELSE': 'Another water source'}, $), ', ')}]"
+            },
+            "date": { "submitted": "@.payload.submittedAt" },
+            "status": { "name": "@.statusName", "theme": "@.statusTheme" }
+          },
+          "headings": {
+            "caseRef": "Case ID",
+            "location": "Location",
+            "score": "Score (%)",
+            "grant": "Grant value",
+            "items": "Items",
+            "date": "Date",
+            "status": "Status"
+          },
+          "columns": {
+            "caseRef": [
+              {
+                "component": "url",
+                "text": "@.text",
+                "href": "@.href",
+                "classes": "govuk-link tag-no-wrap"
+              }
+            ],
+            "location": [
+              { "component": "text", "text": "E:@.easting" },
+              { "component": "line-break" },
+              { "component": "text", "text": "N:@.northing" }
+            ],
+            "score": [
+              {
+                "component": "text",
+                "text": "@.value%",
+                "classes": "tag-no-wrap"
+              }
+            ],
+            "grant": [
+              {
+                "component": "text",
+                "text": "@.value",
+                "format": "money",
+                "classes": "tag-no-wrap"
+              }
+            ],
+            "items": [
+              {
+                "component": "repeat",
+                "itemsRef": "@.list[*]",
+                "emptyContent": [{ "component": "text", "text": "-" }],
+                "items": [
+                  {
+                    "component": "paragraph",
+                    "classes": "govuk-body govuk-!-margin-bottom-1",
+                    "items": [
+                      {
+                        "text": "@.label: ",
+                        "classes": "govuk-!-font-weight-bold"
+                      },
+                      { "text": "@.value" }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "date": [
+              {
+                "component": "text",
+                "text": "@.submitted",
+                "format": "formatDate",
+                "classes": "tag-no-wrap"
+              }
+            ],
+            "status": [
+              { "component": "status", "text": "@.name", "theme": "@.theme" }
+            ]
+          }
         }
       }
     }
