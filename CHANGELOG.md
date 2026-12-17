@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.10.0
+
+### Minor Changes
+
+- 6d3ab38: Add the Application checks page to casework, listing SBIs with more than one application at application review.
+
 ## 0.9.6
 
 ### Patch Changes
