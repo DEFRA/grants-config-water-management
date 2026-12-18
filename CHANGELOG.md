@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.10.1
+
+### Patch Changes
+
+- 1840a4d: TGC-1944: score results page uses the common ApiInvocationTaskPageController
+
 ## 0.10.0
 
 ### Minor Changes
