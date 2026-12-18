@@ -42,62 +42,6 @@
         },
         "tabs": {}
       }
-    },
-    "application-checks": {
-      "title": "Application checks",
-      "pageType": "dedupe",
-      "configuration": {
-        "content": {
-          "description": "This is a list of multiple applications made against a single SBI.",
-          "emptyMessage": "There are no SBIs with more than one application.",
-          "headings": {
-            "details": "Checks",
-            "assignee": "Who"
-          }
-        },
-        "scope": {
-          "phase": "PHASE_PRE_AWARD",
-          "stage": "STAGE_REVIEW_APPLICATION",
-          "excludeStatuses": [
-            "APPLICATION_WITHDRAWN",
-            "STATUS_APPLICATION_WITHDRAWAL_REQUESTED"
-          ]
-        },
-        "groupBy": [
-          {
-            "label": "SBI",
-            "value": "$case.payload.identifiers.sbi"
-          }
-        ],
-        "sort": [
-          {
-            "value": "@.details.sbi",
-            "order": "descending"
-          }
-        ],
-        "data": {
-          "details": {
-            "sbi": "@.key.sbi",
-            "businessName": "jsonata:@.cases[0].payload.answers.applicant.business.name",
-            "applicationsCount": "jsonata:$count(@.cases)",
-            "totalGrantValue": "jsonata:'£' & $formatNumber($sum(@.cases.payload.answers.estimatedMaxGrant), '#,##0')"
-          }
-        },
-        "columns": {
-          "details": [
-            {
-              "component": "url",
-              "text": "SBI @.sbi",
-              "href": "@.groupHref"
-            },
-            {
-              "component": "paragraph",
-              "classes": "govuk-hint govuk-!-margin-bottom-0",
-              "text": "@.applicationsCount applications, @.totalGrantValue"
-            }
-          ]
-        }
-      }
     }
   },
   "phases": [
