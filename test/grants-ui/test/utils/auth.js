@@ -23,7 +23,9 @@ export async function authenticateTo(page, path, crn, sbi = '') {
       await expect(page).toHaveURL(/organisations/, {
         timeout: 30_000
       })
-      await page.locator(`input[type="radio"][value="${sbi}"]`).click()
+      await page
+        .getByRole('radio', { name: new RegExp(` - SBI ${sbi}$`) })
+        .click()
       await page.getByRole('button', { name: 'Continue' }).click()
     }
 
