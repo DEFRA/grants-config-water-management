@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.11.1
+
+### Patch Changes
+
+- 3004c1f: Select the business by its visible SBI label in the Water Management journey tests so sign-in works with both Defra ID stub picker formats.
+
 ## 0.11.0
 
 ### Minor Changes
