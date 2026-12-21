@@ -1,0 +1,346 @@
+{
+  "code": "water-management",
+  "schemeName": "Water Management grant round 3 (WMG R3)",
+  "requiredRoles": {
+    "allOf": ["ROLE_WMG"],
+    "anyOf": []
+  },
+  "templates": {},
+  "definitions": {},
+  "endpoints": [],
+  "externalActions": [],
+  "pages": {
+    "cases": {
+      "details": {
+        "banner": {
+          "title": {
+            "text": "$.payload.answers.applicant.business.name",
+            "type": "string"
+          },
+          "summary": {
+            "scheme": {
+              "label": "Scheme",
+              "text": "$.schemeName",
+              "type": "string"
+            },
+            "applicationId": {
+              "label": "Application ID",
+              "text": "$.caseRef",
+              "type": "string"
+            },
+            "sbi": {
+              "label": "SBI",
+              "text": "$.payload.identifiers.sbi",
+              "type": "string"
+            },
+            "status": {
+              "label": "Status",
+              "text": "$.currentStatusName",
+              "type": "string"
+            }
+          }
+        },
+        "tabs": {}
+      }
+    },
+    "application-checks": {
+      "title": "Application checks",
+      "pageType": "dedupe",
+      "configuration": {
+        "content": {
+          "description": "This is a list of multiple applications made against a single SBI.",
+          "emptyMessage": "There are no SBIs with more than one application.",
+          "headings": {
+            "details": "Checks",
+            "assignee": "Who"
+          }
+        },
+        "scope": {
+          "phase": "PHASE_PRE_AWARD",
+          "stage": "STAGE_REVIEW_APPLICATION",
+          "excludeStatuses": [
+            "APPLICATION_WITHDRAWN",
+            "STATUS_APPLICATION_WITHDRAWAL_REQUESTED"
+          ]
+        },
+        "groupBy": [
+          {
+            "label": "SBI",
+            "value": "$case.payload.identifiers.sbi"
+          }
+        ],
+        "sort": [
+          {
+            "value": "@.details.sbi",
+            "order": "descending"
+          }
+        ],
+        "data": {
+          "details": {
+            "sbi": "@.key.sbi",
+            "businessName": "jsonata:@.cases[0].payload.answers.applicant.business.name",
+            "applicationsCount": "jsonata:$count(@.cases)",
+            "totalGrantValue": "jsonata:$sum(@.cases.payload.answers.estimatedMaxGrant)"
+          }
+        },
+        "columns": {
+          "details": [
+            {
+              "component": "url",
+              "text": "SBI @.sbi",
+              "href": "@.groupHref"
+            },
+            {
+              "component": "paragraph",
+              "classes": "govuk-hint govuk-!-margin-bottom-0",
+              "items": [
+                { "text": "@.applicationsCount applications, " },
+                { "text": "@.totalGrantValue", "format": "money" }
+              ]
+            }
+          ]
+        },
+        "group": {
+          "header": [
+            {
+              "component": "back-link",
+              "text": "Back",
+              "href": "$.listHref"
+            },
+            {
+              "component": "heading",
+              "level": 1,
+              "classes": "govuk-heading-l",
+              "text": "Check SBI $.group.key.sbi"
+            }
+          ],
+          "assignedToLabel": "Assigned to",
+          "sort": [{ "value": "@.payload.submittedAt", "order": "ascending" }],
+          "data": {
+            "caseRef": { "text": "@.caseRef", "href": "@.caseHref" },
+            "location": {
+              "easting": "@.payload.answers.projectLocated__easting",
+              "northing": "@.payload.answers.projectLocated__northing"
+            },
+            "score": { "value": "@.payload.answers.totalScore" },
+            "grant": { "value": "@.payload.answers.estimatedMaxGrant" },
+            "items": {
+              "list": "jsonata:[@.payload.answers.reservoirs.{'label': 'Reservoir', 'value': $uppercase($substring(type, 0, 1)) & $substring(type, 1) & ' lined reservoir, ' & $formatNumber(size, '#,##0') & ' m³'}, $exists(@.payload.answers.waterStorageCapacity) ? {'label': 'Storage tank', 'value': $formatNumber(@.payload.answers.waterStorageCapacity, '#,##0') & ' m³'}, $exists(@.payload.answers.waterDistributionLength) ? {'label': 'Pipework', 'value': $formatNumber(@.payload.answers.waterDistributionLength, '#,##0') & ' m'}, $count(@.payload.answers.whereWaterWillComeFrom) > 0 ? {'label': 'Water source', 'value': $join(@.payload.answers.whereWaterWillComeFrom.($l := $lookup({'SURFACE_WATER_ABSTRACTION_FOR_STORAGE': 'Surface water abstraction for storage', 'RAINWATER_HARVESTING': 'Rainwater harvesting', 'BOREHOLE_AQUIFER': 'Borehole / aquifer', 'SOMETHING_ELSE': 'Another water source'}, $); $l ? $l : $), ', ')}]"
+            },
+            "date": { "submitted": "@.payload.submittedAt" },
+            "status": { "name": "@.statusName", "theme": "@.statusTheme" }
+          },
+          "headings": {
+            "caseRef": "Case ID",
+            "location": "Location",
+            "score": "Score (%)",
+            "grant": "Grant value",
+            "items": "Items",
+            "date": "Date",
+            "status": "Status"
+          },
+          "columns": {
+            "caseRef": [
+              {
+                "component": "url",
+                "text": "@.text",
+                "href": "@.href",
+                "classes": "govuk-link tag-no-wrap"
+              }
+            ],
+            "location": [
+              { "component": "text", "text": "E:@.easting" },
+              { "component": "line-break" },
+              { "component": "text", "text": "N:@.northing" }
+            ],
+            "score": [
+              {
+                "component": "text",
+                "text": "@.value%",
+                "classes": "tag-no-wrap"
+              }
+            ],
+            "grant": [
+              {
+                "component": "text",
+                "text": "@.value",
+                "format": "money",
+                "classes": "tag-no-wrap"
+              }
+            ],
+            "items": [
+              {
+                "component": "repeat",
+                "itemsRef": "@.list[*]",
+                "emptyContent": [{ "component": "text", "text": "-" }],
+                "items": [
+                  {
+                    "component": "paragraph",
+                    "classes": "govuk-body govuk-!-margin-bottom-1",
+                    "items": [
+                      {
+                        "text": "@.label: ",
+                        "classes": "govuk-!-font-weight-bold"
+                      },
+                      { "text": "@.value" }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "date": [
+              {
+                "component": "text",
+                "text": "@.submitted",
+                "format": "formatDate",
+                "classes": "tag-no-wrap"
+              }
+            ],
+            "status": [
+              { "component": "status", "text": "@.name", "theme": "@.theme" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "phases": [
+    {
+      "code": "PHASE_PRE_AWARD",
+      "name": "Pre-award",
+      "stages": [
+        {
+          "code": "STAGE_REVIEW_APPLICATION",
+          "name": "Tasks",
+          "description": "Review the application for sorting and ranking",
+          "statuses": [
+            {
+              "code": "STATUS_APPLICATION_RECEIVED",
+              "name": "Application Received",
+              "theme": "NEUTRAL",
+              "description": "Application received and pending ranking",
+              "interactive": false,
+              "hideTaskGroups": true,
+              "closes": false,
+              "transitions": [
+                {
+                  "targetPosition": "PHASE_PRE_AWARD:STAGE_REVIEW_APPLICATION:STATUS_APPLICATION_WITHDRAWAL_REQUESTED",
+                  "checkTasks": false,
+                  "action": {
+                    "code": "WITHDRAW_APPLICATION",
+                    "name": "Withdraw",
+                    "checkTasks": false,
+                    "comment": {
+                      "label": "Enter the reason why the customer needs to withdraw the application",
+                      "mandatory": true
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "name": "Withdrawal requested",
+              "code": "STATUS_APPLICATION_WITHDRAWAL_REQUESTED",
+              "theme": "WARN",
+              "description": "Application withdrawal has been requested and is awaiting withdrawal confirmation",
+              "interactive": false,
+              "hideTaskGroups": true,
+              "closes": false,
+              "transitions": [
+                {
+                  "targetPosition": "PHASE_PRE_AWARD:STAGE_REVIEW_APPLICATION:APPLICATION_WITHDRAWN",
+                  "checkTasks": false,
+                  "action": null
+                }
+              ]
+            },
+            {
+              "name": "Withdrawn",
+              "code": "APPLICATION_WITHDRAWN",
+              "theme": "WARN",
+              "description": "Application has been withdrawn",
+              "interactive": false,
+              "hideTaskGroups": true,
+              "closes": true,
+              "transitions": []
+            }
+          ],
+          "taskGroups": [],
+          "beforeContent": [
+            {
+              "renderIf": "jsonata:$.position.statusCode = 'STATUS_APPLICATION_RECEIVED'",
+              "content": [
+                {
+                  "component": "heading",
+                  "level": 3,
+                  "text": "Withdrawing the application"
+                },
+                {
+                  "component": "paragraph",
+                  "text": "The application can be withdrawn at any time."
+                },
+                {
+                  "component": "paragraph",
+                  "text": "You might need to withdraw it if the customer:"
+                },
+                {
+                  "component": "unordered-list",
+                  "items": [
+                    {
+                      "component": "text",
+                      "text": "needs to update their application"
+                    },
+                    {
+                      "component": "text",
+                      "text": "has made an error in their application"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "renderIf": "jsonata:$.position.statusCode = 'STATUS_APPLICATION_WITHDRAWAL_REQUESTED'",
+              "content": [
+                {
+                  "component": "heading",
+                  "level": 3,
+                  "text": "Withdrawal requested"
+                },
+                {
+                  "component": "paragraph",
+                  "text": "The application is being withdrawn. Refresh the page to check whether withdrawal has completed."
+                },
+                {
+                  "component": "url",
+                  "text": "Refresh page",
+                  "href": {
+                    "urlTemplate": "/cases/{caseId}",
+                    "params": {
+                      "caseId": "$._id"
+                    }
+                  },
+                  "classes": "govuk-button"
+                }
+              ]
+            },
+            {
+              "renderIf": "jsonata:$.position.statusCode = 'APPLICATION_WITHDRAWN'",
+              "content": [
+                {
+                  "component": "heading",
+                  "level": 3,
+                  "text": "Application withdrawn"
+                },
+                {
+                  "component": "paragraph",
+                  "text": "The application has been withdrawn."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "version": "0.0.0"
+}
