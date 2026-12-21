@@ -2,4 +2,4 @@
 'grants-config-water-management': minor
 ---
 
-Add a Water Management stage 2 journey, open on dev and test only.
+Add the Water Management stage 2 form definition, for Grants UI multi-stage applications.
