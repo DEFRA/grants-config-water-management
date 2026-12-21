@@ -1,0 +1,6 @@
+local:
+  allowAll: true
+dev:
+  allowAll: true
+test:
+  allowAll: true
