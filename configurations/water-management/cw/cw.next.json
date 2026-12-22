@@ -114,23 +114,27 @@
               "text": "Check SBI $.group.key.sbi"
             },
             {
-              "component": "container",
-              "classes": "govuk-body",
-              "items": [
-                {
-                  "component": "text",
-                  "text": "View full application details:",
-                  "classes": "govuk-!-font-weight-bold"
-                },
-                { "component": "line-break" },
-                {
-                  "component": "url",
-                  "text": "Online (opens in a new tab)",
-                  "href": "$.compareHref",
-                  "target": "_blank",
-                  "classes": "govuk-link"
-                }
-              ]
+              "component": "conditional",
+              "condition": "$.compareHref",
+              "whenTrue": {
+                "component": "container",
+                "classes": "govuk-body",
+                "items": [
+                  {
+                    "component": "text",
+                    "text": "View full application details:",
+                    "classes": "govuk-!-font-weight-bold"
+                  },
+                  { "component": "line-break" },
+                  {
+                    "component": "url",
+                    "text": "Online (opens in a new tab)",
+                    "href": "$.compareHref",
+                    "target": "_blank",
+                    "classes": "govuk-link"
+                  }
+                ]
+              }
             }
           ],
           "assignedToLabel": "Assigned to",
@@ -235,7 +239,7 @@
             },
             {
               "component": "paragraph",
-              "text": "jsonata:$.cases[0].payload.answers.applicant.business.name & ': ' & $count($.cases) & ' applications. Scroll sideways to see them all.'"
+              "text": "jsonata:($n := $.cases[0].payload.answers.applicant.business.name; ($n ? $n & ': ' : '') & $count($.cases) & ' applications. Scroll sideways to see them all.')"
             },
             {
               "component": "comparison-table",
