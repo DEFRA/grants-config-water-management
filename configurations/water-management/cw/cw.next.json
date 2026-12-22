@@ -112,6 +112,25 @@
               "level": 1,
               "classes": "govuk-heading-l",
               "text": "Check SBI $.group.key.sbi"
+            },
+            {
+              "component": "container",
+              "classes": "govuk-body",
+              "items": [
+                {
+                  "component": "text",
+                  "text": "View full application details:",
+                  "classes": "govuk-!-font-weight-bold"
+                },
+                { "component": "line-break" },
+                {
+                  "component": "url",
+                  "text": "Online (opens in a new tab)",
+                  "href": "$.compareHref",
+                  "target": "_blank",
+                  "classes": "govuk-link"
+                }
+              ]
             }
           ],
           "assignedToLabel": "Assigned to",
@@ -200,6 +219,84 @@
               { "component": "status", "text": "@.name", "theme": "@.theme" }
             ]
           }
+        },
+        "compare": {
+          "content": [
+            {
+              "component": "paragraph",
+              "classes": "govuk-caption-l",
+              "text": "SBI $.group.key.sbi"
+            },
+            {
+              "component": "heading",
+              "level": 1,
+              "classes": "govuk-heading-l",
+              "text": "Compare the applications for this SBI"
+            },
+            {
+              "component": "paragraph",
+              "text": "jsonata:$.cases[0].payload.answers.applicant.business.name & ': ' & $count($.cases) & ' applications. Scroll sideways to see them all.'"
+            },
+            {
+              "component": "comparison-table",
+              "caption": "Applications for SBI $.group.key.sbi, one column for each case ID",
+              "columnsRef": "$.cases[*]",
+              "columnHeading": "Case @.caseRef",
+              "emptyValue": "Not asked",
+              "sections": [
+                {
+                  "title": "Confirm your details",
+                  "rows": [
+                    {
+                      "label": "Business name",
+                      "text": "@.payload.answers.applicant.business.name"
+                    },
+                    {
+                      "label": "Single business identifier (SBI)",
+                      "text": "@.payload.identifiers.sbi"
+                    }
+                  ]
+                },
+                {
+                  "title": "Project location",
+                  "rows": [
+                    {
+                      "label": "Easting",
+                      "text": "@.payload.answers.projectLocated__easting"
+                    },
+                    {
+                      "label": "Northing",
+                      "text": "@.payload.answers.projectLocated__northing"
+                    }
+                  ]
+                },
+                {
+                  "title": "Water source",
+                  "rows": [
+                    {
+                      "label": "Where the water will come from",
+                      "text": "jsonata:@.payload.answers.whereWaterWillComeFrom.($l := $lookup({'SURFACE_WATER_ABSTRACTION_FOR_STORAGE': 'Surface water abstraction for storage', 'RAINWATER_HARVESTING': 'Rainwater harvesting', 'BOREHOLE_AQUIFER': 'Borehole / aquifer', 'SOMETHING_ELSE': 'Another water source'}, $); $l ? $l : $)"
+                    }
+                  ]
+                },
+                {
+                  "title": "Items and estimated cost",
+                  "rows": [
+                    {
+                      "label": "Total estimated cost",
+                      "text": "@.payload.answers.totalEstimatedCost",
+                      "format": "money"
+                    },
+                    {
+                      "label": "Grant available (up to 40%, maximum £300,000)",
+                      "text": "@.payload.answers.estimatedMaxGrant",
+                      "format": "money"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       }
     }
