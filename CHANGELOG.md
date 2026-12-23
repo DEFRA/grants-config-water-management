@@ -1,5 +1,11 @@
 # grants-config-water-management
 
+## 0.14.0
+
+### Minor Changes
+
+- 02350d3: reporting config, add water-management-applications processor
+
 ## 0.13.0
 
 ### Minor Changes
