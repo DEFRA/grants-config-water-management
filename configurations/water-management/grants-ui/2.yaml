@@ -1,0 +1,1731 @@
+engine: V2
+name: Apply for a Water Management grant round 3 - stage 2
+metadata:
+  id: b09259e6-cb99-461d-b222-f9aec5d8c539
+  enabledInProd: false
+  permissions:
+    enforce: true
+    resource: businessDetails
+    pageAccess:
+      default: submit
+  supportEmail: ruralpayments@defra.gov.uk
+  detailsPage:
+    confirmationFieldName: businessDetailsUpToDate
+    toleratedFailurePaths:
+      - vat
+      - countyParishHoldings
+    query:
+      name: Business
+      entities:
+        - name: customer
+          variableName: crn
+          variableSource: credentials.crn
+          fields:
+            - path: info
+              fields:
+                - path: name
+                  fields:
+                    - path: first
+                    - path: middle
+                    - path: last
+                - path: email
+                  fields:
+                    - path: address
+                - path: phone
+                  fields:
+                    - path: mobile
+                    - path: landline
+                - path: address
+                  fields:
+                    - path: line1
+                    - path: line2
+                    - path: line3
+                    - path: line4
+                    - path: line5
+                    - path: street
+                    - path: city
+                    - path: postalCode
+                    - path: uprn
+                    - path: county
+                    - path: buildingName
+                    - path: buildingNumberRange
+                    - path: dependentLocality
+                    - path: doubleDependentLocality
+                    - path: flatName
+                    - path: pafOrganisationName
+        - name: business
+          variableName: sbi
+          variableSource: credentials.sbi
+          fields:
+            - path: info
+              fields:
+                - path: reference
+                - path: email
+                  fields:
+                    - path: address
+                - path: phone
+                  fields:
+                    - path: mobile
+                    - path: landline
+                - path: name
+                - path: address
+                  fields:
+                    - path: line1
+                    - path: line2
+                    - path: line3
+                    - path: line4
+                    - path: line5
+                    - path: street
+                    - path: city
+                    - path: postalCode
+                    - path: uprn
+                    - path: county
+                    - path: buildingName
+                    - path: buildingNumberRange
+                    - path: dependentLocality
+                    - path: doubleDependentLocality
+                    - path: flatName
+                    - path: pafOrganisationName
+                - path: vat
+                - path: legalStatus
+                  fields:
+                    - path: code
+                    - path: type
+                - path: registrationNumbers
+                  fields:
+                    - path: companiesHouse
+                    - path: charityCommission
+    responseMapping:
+      business: data.business.info
+      customer: data.customer.info
+    displaySections:
+      - title: Business contact details
+        fields:
+          - label: Business name
+            sourcePath: business.name
+          - label: Business address
+            sourcePath: business.address
+            format: address
+          - label: Business phone numbers
+            sourcePath: business.phone
+            format: phoneNumbers
+          - label: Business email address
+            sourcePath: business.email.address
+      - title: Reference numbers
+        fields:
+          - label: Single Business Identifier (SBI)
+            sourceType: credentials
+            sourcePath: sbi
+          - label: VAT registration number
+            sourcePath: business.vat
+      - title: Personal details
+        fields:
+          - label: Full name
+            sourcePath: customer.name
+            format: fullName
+          - label: Customer reference number
+            sourceType: credentials
+            sourcePath: crn
+          - label: Personal address
+            sourcePath: customer.address
+            format: address
+          - label: Personal phone numbers
+            sourcePath: customer.phone
+            format: phoneNumbers
+          - label: Personal email address
+            sourcePath: customer.email.address
+  tasklist:
+    completeInOrder: true
+    returnAfterSection: true
+    showCompletionStatus: false
+    showQuestions: false
+    statuses:
+      notStarted:
+        text: 'Not started'
+        classes: 'govuk-tag--yellow'
+      cannotStart:
+        text: 'Cannot start yet'
+        classes: 'govuk-tag--grey'
+      inProgress:
+        text: 'In progress'
+        classes: 'govuk-tag--blue'
+      cannotContinue:
+        text: 'On hold'
+        classes: 'govuk-tag--pink'
+      completed:
+        text: 'Completed'
+  incorrectDetailsContent:
+    heading: Update your details
+    paragraphs:
+      - Make sure your details are correct before you apply for a Water Management grant round 3.
+      - textBefore: 'To update your details follow our '
+        link:
+          text: Register and update your details with the Rural Payments Agency guidance
+          href: https://www.gov.uk/guidance/update-personal-and-business-details-in-the-rural-payments-service#what-personal-details-you-can-update
+        textAfter: '.'
+    showRpaSupport: false
+  options:
+    submitButtonText: Save and continue
+
+sections:
+  - name: your-legal-status
+    title: Confirm legal status
+    id: d1bcfba3-b696-4035-94bb-851b40a0c541
+  - name: check-project-eligibility
+    title: Check your project eligibility
+    id: 2e4ea269-7f26-4380-9303-cd2947858b95
+  - name: project-details-estimated-costs
+    title: Your project details
+    id: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+  - name: check-and-submit-your-application
+    title: Check and submit your stage 1 application
+    id: 4baa5093-d1c9-4cfc-a21d-e281233a5ba6
+
+pages:
+  # ==========================================
+  # Pre-task-list pages (no section)
+  # ==========================================
+  # Check details page
+  - title: Confirm your details
+    path: /check-details
+    controller: CheckDetailsController
+    id: 8d54e065-b754-4237-8561-37a549f45201
+  # Grant guidance summary
+  - title: Apply for a Water Management grant round 3
+    id: 56bab772-9ffe-4e24-b05a-07af87466905
+    path: /grant-overview
+    controller: TaskPageController
+    config:
+      submitButtonText: Continue
+    components:
+      - name: grantGuidanceSummaryContent
+        id: 649c9870-5476-4d39-8ef0-e504d4ed5aae
+        type: Html
+        content: >
+          <p class="govuk-body">The grant helps farmers and growers improve water resilience. It funds equipment and infrastructure to store and move water on farms for irrigated crop production.</p>
+          <p class="govuk-body govuk-!-margin-bottom-0">You can apply for a grant for:</p>
+          <ul class="govuk-list govuk-list--bullet govuk-!-padding-left-6">
+            <li>irrigation water storage reservoirs</li>
+            <li>above-ground water storage tanks</li>
+            <li>underground water distribution mains</li>
+          </ul>
+          <p class="govuk-body">Your project must be in England and the project items and water must be used by farmers and growers to irrigate eligible crops.</p>
+          <p class="govuk-body">Before you apply, you must read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+          <h2 class="govuk-heading-m">How the application works</h2>
+          <p class="govuk-body">Water Management grant round 3 is competitive - not all applications may receive funding.  You can apply at any time during the application window. We will only start to review applications after the window closes at 11.59pm on 23 February 2027.</p>
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Stage 1: Check your eligibility and submit your project details</h3>
+          <p class="govuk-body">You'll answer questions about your business and proposed project. If you’re eligible, your application will be scored against the grant’s funding priorities. If you score highly enough, we will invite you to complete your application at stage 2.</p>
+          <h3 class="govuk-heading-s govuk-!-margin-bottom-0">Stage 2: Complete your application</h3>
+          <p class="govuk-body">This stage is for invited applicants to complete their application and submit supporting evidence documents.</p>
+          <h2 class="govuk-heading-m">Multiple applications</h2>
+          <p class="govuk-body">Make one application if all project items are at the same location and will be delivered together. This application can cover multiple irrigation water storage reservoirs or above-ground water storage tanks if they are being delivered as one project at the same location.</p>
+          <p class="govuk-body">You may make an additional application for irrigation water storage reservoirs, above-ground water storage tanks and underground water distribution mains that are in different locations.</p>
+  # Task list page
+  - title: Apply for a Water Management grant round 3
+    path: /task-list
+    controller: TaskListPageController
+    id: 81c410e5-1663-46f0-bdd1-31f71d3bb7fb
+  # ==========================================
+  # Section 1: Your legal status
+  # ==========================================
+  # 0.1 Type of business or organisation
+  - title: What is the legal status of your business or organisation?
+    id: 0d34c1be-dbfc-46fb-a706-9e2a88570ee2
+    path: /confirm-legal-status
+    section: d1bcfba3-b696-4035-94bb-851b40a0c541
+    controller: TaskPageController
+    components:
+      - name: yourLegalStatus
+        id: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        title: What is the legal status of your business or organisation?
+        hint: Select one option
+        type: RadiosField
+        list: 8f346617-c687-4f81-9a90-c55e896d8918
+        options:
+          required: true
+        shortDescription: Legal status
+  # 0.1.1 Company number
+  - title: Enter your company number
+    id: c6b94046-5679-45f7-81f8-fab194401b81
+    path: /company-number
+    section: d1bcfba3-b696-4035-94bb-851b40a0c541
+    controller: TaskPageController
+    condition: 56b925e9-7966-4a45-902f-4ffe81666e92
+    components:
+      - name: companyNumber
+        id: 214c18e7-b139-4b90-9f3d-d09ddd1ec94b
+        title: Enter your company number
+        type: TextField
+        options:
+          required: true
+        shortDescription: Company number
+      - name: companyNumberInfo
+        id: 33891bd7-17b0-44b1-a0e3-b815cbebfd93
+        type: Html
+        content: >
+          <p class="govuk-body">You can find this on your certificate of incorporation or by searching the <a href="https://find-and-update.company-information.service.gov.uk/" class="govuk-link" target="_blank">Companies House register (opens in a new tab)</a></p>
+  # 0.1.2 Charity number
+  - title: Enter your charity number
+    id: a7a537da-28be-46d0-8c81-d0f2f16df69e
+    path: /charity-number
+    section: d1bcfba3-b696-4035-94bb-851b40a0c541
+    controller: TaskPageController
+    condition: cf1dd723-cec6-4b42-b6e6-388da167c64a
+    components:
+      - name: charityNumber
+        id: 9db1e1b7-2ab2-485c-976e-c85197c4603c
+        title: Enter your company number
+        type: TextField
+        options:
+          required: false
+        shortDescription: Charity number
+      - name: charityNumberInfo
+        id: fb3a2563-0ec4-49cf-b9c6-c220e01d32bd
+        type: Html
+        content: >
+          <p class="govuk-body">You can find this on your charity's registration certificate or on the <a href="https://register-of-charities.charitycommission.gov.uk/en/charity-search" class="govuk-link" target="_blank">Charity Commission for England and Wales charity register (opens in a new tab)</a></p>
+  # ==========================================
+  # Section 2: Check project eligibility
+  # ==========================================
+  # 1.1 Sectors irrigated using water
+  - title: Crops you plan to irrigate
+    id: 8ba6ff47-3a17-4a02-8f7c-0c3a39096c74
+    path: /eligibility-crops-irrigated
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: sectorsIrrigatedInfo
+        id: 969d60d1-b113-4bcd-ada7-62d38b87ceb5
+        type: Html
+        content: >
+          <p class="govuk-body">The crops listed are examples of eligible crops within each crop category.</p>
+          <p class="govuk-body">For more information read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a></p>
+      - name: sectorsIrrigated
+        id: 64670a4f-50a3-4d22-bbaf-dbdb12d3ef96
+        title: What crops will be irrigated using the water from this project?
+        hint: Select all that apply
+        type: CheckboxesField
+        list: 2f9b1352-5fb8-4854-9504-55d2d3aaef2b
+        options:
+          required: true
+        shortDescription: Crops to be irrigated
+  # 1.1.1 EXIT eligibility-crops-irrigated: when 'Something else' is selected
+  - title: You cannot apply for a grant from this scheme
+    id: 2b385f61-9734-4453-a559-b5419e5c1ca2
+    path: /exit-eligibility-crops-irrigated
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    condition: 2f12d331-0fe4-495c-820c-e085f1cc23c9
+    components:
+      - name: sectorsIrrigatedSomethingElseInfo
+        id: d049c38a-1f23-4885-8b49-2d93aa3504f7
+        type: Html
+        content: >
+          <p class="govuk-body">You cannot continue with your application.</p>
+          <p class="govuk-body">All the crops you plan to irrigate must be included in one of the eligible crop categories.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 1.2 Where project located
+  - title: Tell us where your project is
+    id: 025752d6-0973-4d6d-9c6f-0ef72efb41ef
+    path: /eligibility-project-location
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: LocationValidateController
+    components:
+      - name: projectLocatedInfo
+        id: 05b4c9c9-e146-4cbd-8411-250e8e6518a4
+        type: Html
+        content: >
+          <p class="govuk-body">Your project must be in England to be eligible for a grant.</p>
+          <p class="govuk-body">Select the centre of your project on the map (for example the centre of your reservoir). If you’re planning more than one reservoir, water tank or underground distribution main, select the location of the larger reservoir or major part of your project.</p>
+          <details class="govuk-details" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Help with using the map
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p class="govuk-body govuk-!-margin-bottom-0">There are tools on the map to help you use it. You can:</p>
+              <ul class="govuk-list govuk-list--bullet govuk-!-padding-left-6">
+                <li>use the search icon on the top right of the map to search by postcode</li>
+                <li>use the map layers icon on the top left of the map to switch to an aerial view</li>
+                <li>use the plus and minus tools to zoom in and out</li>
+                <li>select the diagonal arrows icon to switch to a full-screen view of the map.</li>
+              </ul>
+              <p class="govuk-body">If you are unable to use the map, you can find the co-ordinates using an address lookup service, postcode search or an Ordnance Survey mapping tool.</p>
+            </div>
+          </details>
+      - name: projectLocated
+        id: 7f1c8f49-33a0-4f75-b148-667a12a5d216
+        title: Where is your project?
+        hint: The Easting and Northing co-ordinates of the grid reference will appear when you select your location on the map. You can use these co-ordinates to find this location on another map (or keep them as a reference).
+        type: EastingNorthingField
+        options:
+          required: true
+          showApproximateLocation: true
+          approximateLocationPrefix: 'Point selected area:'
+        shortDescription: Project location
+      - name: projectLocatedDescription
+        id: ab4fe9d0-d17c-4d1a-bf4a-8fe70957dbe9
+        title: Hidden project location description
+        type: HiddenField
+        options:
+          required: false
+      - name: confirmCorrectLocationSelected
+        id: 793989dd-3068-4df2-9950-c1629e08610f
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I have selected the right location on the map
+        shortDescription: Selected location
+  # See EXTRA PAGES for eligibility-project-location exit page
+  # 1.3 Work started yet
+  - title: What work have you done on your project?
+    id: 5ed6e41e-8e4b-4dbb-a9a5-ee8ded2b2d28
+    path: /eligibility-work-started
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: workStartedYet
+        id: 8762a470-54ef-4844-9da5-8a6304462017
+        title: What work have you done on your project?
+        type: RadiosField
+        list: 77ef12ce-c052-4163-83dc-1809a31b0677
+        options:
+          required: true
+        shortDescription: Status of work
+      - name: eligibilityContent
+        id: bb94d64a-e6c6-4e5d-b3fa-c563fc025b03
+        type: Html
+        content: >
+          <details class="govuk-details" data-module="govuk-details">
+            <summary class="govuk-details__summary">
+              <span class="govuk-details__summary-text">
+                Eligibility
+              </span>
+            </summary>
+            <div class="govuk-details__text">
+              <p class="govuk-body">You will invalidate your application if you start the project or commit to any costs (such as placing orders) before you receive a Grant Funding Agreement.</p>
+              <p class="govuk-body govuk-!-margin-bottom-0">Before the start date in your Grant Funding Agreement, you can:</p>
+              <ul class="govuk-list govuk-list--bullet govuk-!-padding-left-6">
+                <li>have discussions with suppliers</li>
+                <li>apply for planning permission or an abstraction licence (these can take a long time)</li>
+              </ul>
+              <p class="govuk-body">Read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+            </div>
+          </details>
+  # 1.3.1 EXIT eligibility-work-started: when 'Yes, we have begun project work' is selected
+  - title: You cannot apply for a grant from this scheme
+    id: 48224975-986e-4216-8ab3-3effe123b48c
+    path: /exit-eligibility-work-started
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    condition: c409ee45-aa41-4b6d-bb22-fe6dfaa705a9
+    components:
+      - name: workStartedYetBegunWorkInfo
+        id: 4ef1ddd2-0144-4d2f-b2c6-e77d94dcf22d
+        type: Html
+        content: >
+          <p class="govuk-body">You cannot apply for a grant if you have already started work or committed to costs for this project. For information about eligibility criteria, check the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 1.4 Eligible organisation
+  - title: Eligible organisations
+    id: a51dc8bb-9060-4bd1-a24a-c24d34acaf1d
+    path: /eligibility-organisation
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: eligibleOrganisationInfo
+        id: a06ccbe7-ede2-45a8-a640-99f90b41d1bb
+        type: Html
+        content: >
+          <p class="govuk-body">The following public sector bodies are not eligible for a grant:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>government departments</li>
+            <li>executive agencies</li>
+            <li>non-departmental public bodies (NDPB)</li>
+            <li>public bodies (excluding local authorities, national park authorities and the Crown Estate)</li>
+          </ul>
+      - name: eligibleOrganisation
+        id: bff2003f-80dd-4df1-bc85-0b7126a5da51
+        title: Is your organisation eligible?
+        type: RadiosField
+        list: 843a245c-7daf-4dd3-95cf-e031947f4a45
+        options:
+          required: true
+          classes: govuk-radios
+        shortDescription: Organisation eligibility
+  # 1.4.1 EXIT eligibility-organisation: when 'Yes' is selected
+  - title: You cannot apply for a grant from this scheme
+    id: efe3bf55-72a5-4cfe-b59e-43d56598230d
+    path: /exit-eligibility-organisation
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    condition: dd4df5c3-6e65-4c16-ba67-268ca213351f
+    components:
+      - name: eligibleOrganisationYesInfo
+        id: 11f53389-2466-4e71-8eb3-083deee1bbf7
+        type: Html
+        content: >
+          <p class="govuk-body">Because you told us your organisation is not eligible, you cannot continue with this application.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 1.5 Organisation type
+  - title: What is your business type?
+    id: 6fb89cd2-dde4-4e88-91fb-add37a26e1b3
+    path: /eligibility-applicant-type
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: organisationType
+        id: 902aa94f-02e3-4494-8309-703e19286a5b
+        title: What is your business type?
+        type: RadiosField
+        list: 5866a88f-e150-4590-abfc-a710cb69cdb7
+        options:
+          required: true
+        shortDescription: Business type
+  # 1.5.1 EXIT eligibility-organisation: when 'Yes' is selected
+  - title: You cannot apply for a grant from this scheme
+    id: 187f2b87-37c3-48b9-b712-70f1cdc1bef3
+    path: /exit-eligibility-applicant-type
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    condition: 8c50e1ac-8339-455b-995e-9a2707383862
+    components:
+      - name: organisationTypeNoneAboveInfo
+        id: 1076d36d-9a4d-4578-9165-99a1648f3acc
+        type: Html
+        content: >
+          <p class="govuk-body">This grant is only available to landowner landlords, landowner farmers or growers, tenant farmers or growers and water management companies.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 1.5.1 ORG TYPE LANDLORD NOT FARMING: What you need to do
+  - title: What you need to do as a landowner landlord
+    id: 3c9d2285-1b6c-4afa-9c4e-f685fa57971c
+    path: /eligibility-landowner-landlord-requirements
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: a188ef67-712c-4dc4-8ff2-a8081dba1a13
+    config:
+      excludeFromTaskCompletion: true
+    components:
+      - name: whatLandlordsNeedToDoInfo
+        id: 5cb0f20e-4f85-4f5a-aeae-7d3377e5348b
+        type: Html
+        content: >
+          <p class="govuk-body">You should consult your tenants before you apply for the grant.</p>
+          <p class="govuk-body">You must keep your tenants informed about the project and any grant conditions that might have an impact on them.</p>
+          <p class="govuk-body">If you’re successful, you and your tenant will need to allow the RPA to access the project location for monitoring visits for the duration of the grant agreement.</p>
+          <p class="govuk-body">Read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+      - name: confirmConsultedWithTenants
+        id: ade34a57-f381-4676-90b2-c89e508f7b8d
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I have consulted (or will consult) tenants about this project
+        shortDescription: Applicant's responsibilities
+  # 1.5.2 ORG TYPE TENANT: What you need to do
+  - title: What you need to do as a tenant farmer or grower
+    id: dbbcedeb-dc13-47a8-925c-e1560cded577
+    path: /eligibility-tenant-requirements
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: 59e462ec-c415-44ed-9058-a8aa7bb45c9f
+    config:
+      excludeFromTaskCompletion: true
+    components:
+      - name: whatTenantsNeedToDoInfo
+        id: f90fbeb2-dd7f-4cba-82a8-aa7df0ad8440
+        type: Html
+        content: >
+          <p class="govuk-body">You must have a current tenancy agreement in place and make sure it meets the grant requirements.</p>
+          <p class="govuk-body">You must consult with your landlord before you apply and check that the project will not breach the terms of your tenancy agreement.</p>
+          <p class="govuk-body">Read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+      - name: confirmHaveTenancyAgreement
+        id: 2102bb22-a887-475d-8adb-c5866719105a
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I have a tenancy agreement that meets the grant requirements
+        shortDescription: Applicant's responsibilities
+  # 1.5.3 ORG TYPE WATER COMPANY: What you need to do
+  - title: What you need to do as a water management company
+    id: a012036a-36ea-47a5-be3c-2c71e8032a4d
+    path: /eligibility-water-management-company-requirements
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: 6660f243-2c32-4e26-8854-9b8261efb05c
+    config:
+      excludeFromTaskCompletion: true
+    components:
+      - name: whatWaterCompanysNeedToDoInfo
+        id: 2aedacb3-6672-48c0-9c42-f0f7e5814ee9
+        type: Html
+        content: >
+          <p class="govuk-body">If your water management company is a tenant or a landlord, you must have all the following agreements in place:</p>
+          <p class="govuk-body govuk-!-margin-bottom-0">Tenants must:</p>
+          <ul class="govuk-list govuk-list--bullet govuk-!-padding-left-6">
+            <li>have a tenancy agreement in place</li>
+            <li>make sure the tenancy agreement meets the grant requirements</li>
+            <li>consult with your landlord before you apply</li>
+            <li>check that the project will not breach the terms of your tenancy agreement</li>
+          </ul>
+          <p class="govuk-body govuk-!-margin-bottom-0">Landlords must:</p>
+          <ul class="govuk-list govuk-list--bullet govuk-!-padding-left-6">
+            <li>consult your tenants before you apply for the grant</li>
+            <li>keep your tenants informed about the project and any grant conditions that might have an impact on them</li>
+            <li>if successful, allow the RPA to access the project location for monitoring visits for the duration of the grant agreement</li>
+          </ul>
+          <p class="govuk-body">Read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+      - name: confirmHaveAgreements
+        id: cfd40620-db92-4985-be49-785d279cbb46
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I will have all the necessary agreements in place
+        shortDescription: Applicant's responsibilities
+  # 1.6 How many businesses will use the water
+  - title: How many other businesses will use the water for crop irrigation?
+    id: 8a2fdaf6-fdee-4785-b8f4-f95cb1202647
+    path: /eligibility-other-businesses-use-water
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: businessesUsingWater
+        id: 62d9b0ec-8238-4705-b2c3-74b7975deca6
+        title: How many other businesses will use the water for crop irrigation?
+        hint: Do not include your business in this answer. If you are invited to stage 2, you’ll need to provide evidence of the other businesses that will use the water.
+        type: RadiosField
+        list: fc68c387-9873-41c2-abda-dd14e4d7f190
+        options:
+          required: true
+        shortDescription: Number of other businesses using the water
+  # 1.6.1 EXIT landlord or water company and not sharing the water
+  - title: You cannot apply for a grant from this scheme
+    id: bd746b35-40d0-49aa-8f60-1a56aedce873
+    path: /exit-eligibility-other-businesses-use-water
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    condition: f3edbae3-adf9-458b-a94b-09a894f696e3
+    components:
+      - name: sectorsIrrigatedSomethingElseInfo
+        id: 9a3f0ca9-510f-424a-8275-99ef8eb55640
+        type: Html
+        content: >
+          <p class="govuk-body">You cannot apply for this grant because no other businesses will use the water for irrigation.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 1.7 Where water will come from
+  - title: Where will the water come from?
+    id: 641fced7-d10e-4a1a-97c8-b282bb87efcd
+    path: /eligibility-water-source
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: whereWaterWillComeFrom
+        id: f9e2b300-f9c9-4f8d-9422-25168b29c0dc
+        title: Where will the water come from?
+        hint: Select all that apply
+        type: CheckboxesField
+        list: 592722f0-079c-4d6e-a353-f878a6a77afc
+        options:
+          required: true
+        shortDescription: Water source
+  # 1.7.1 EXIT eligibility-water-source: when 'Something else' is selected
+  - title: You cannot apply for a grant from this scheme
+    id: b7940038-575a-4ab9-ab09-79b9eeb75a8e
+    path: /exit-eligibility-water-source
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    condition: 18f59afd-59d5-4335-b178-c5d8e3fcbe48
+    components:
+      - name: whereWaterWillComeFromSomethingElseInfo
+        id: d4be0cb8-8ba8-4a11-b18a-e5520e87da09
+        type: Html
+        content: >
+          <p class="govuk-body">You’re not eligible for this grant because we can only fund projects that will store water from a surface water source, rainwater harvesting or a borehole or aquifer.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 1.8 Have planning permission
+  - title: Do you have planning permission?
+    id: 85e66687-7b22-4b07-966b-be7e32ad48a9
+    path: /eligibility-planning-permission
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: havePlanningPermission
+        id: bcad5082-c653-4ad3-833c-31202234bb88
+        title: Do you have planning permission?
+        type: RadiosField
+        list: 916aa9f2-f100-4828-938f-7b85f82e223b
+        options:
+          required: true
+        shortDescription: Planning permission status
+  # 1.8.1 Planning permission reference number, havePlanningPermission=Y
+  - title: Enter the planning permission reference number
+    id: e309b918-3eeb-4d1a-b106-60c1f8ff7c83
+    path: /eligibility-planning-permission-reference-number
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: c7000e9a-5415-4b96-b721-5b0fa7724f48
+    components:
+      - name: planningPermissionReferenceNumber
+        id: 0247626f-1080-4532-b783-e4dc065b816e
+        title: Enter the planning permission reference number
+        hint: The reference number will be on the planning decision notice issued by your local planning authority (for example YY/01234/FUL). You can enter more than one reference number separated by commas.
+        type: MultilineTextField
+        options:
+          required: true
+        shortDescription: Planning permission reference number
+  # 1.8.2 Planning permission is needed, havePlanningPermission=N
+  - title: You must have planning permission before you start construction work
+    id: f34d4d01-7630-4d5d-b08c-d13ff9d82bc1
+    path: /eligibility-planning-permission-required
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: 2617b5f4-2479-47d0-92ec-4480b96546a2
+    config:
+      excludeFromTaskCompletion: true
+    components:
+      - name: planningPermissionIsNeeded
+        id: 1d7fa9b9-7c71-44a3-8263-07be03503486
+        type: Html
+        content: >
+          <p class="govuk-body">You can continue with this application for grant funding.</p>
+          <p class="govuk-body">If you’re invited to stage 2 of the application process, and are successful in being offered a Grant Funding Agreement, you must have all the required planning permission within 12 months of your Grant Funding Agreement or before making your first claim (if this is earlier).</p>
+          <p class="govuk-body">Read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+      - name: confirmWillGetPlanningPermission
+        id: e9d8f5f6-c7f5-4da6-83de-eb1320e3b7b9
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I will apply for the necessary planning permission
+        shortDescription: Planning permission declaration
+  # 1.9 Need abstraction licence
+  - title: Water abstraction licences
+    id: d0cf513e-36af-458f-84b1-02b8d357265d
+    path: /eligibility-abstraction-licence
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    components:
+      - name: haveAbstractionLicenceInfo
+        id: e5863ad2-1332-49e1-8af7-c22c2face1bc
+        type: Html
+        content: >
+          <p class="govuk-body">If required, you must have an abstraction licence that allows you to abstract water for storage and to irrigate agricultural and horticultural crops. For more information, read the <a href="https://www.gov.uk/guidance/water-management-apply-for-a-water-abstraction-or-impoundment-licence" class="govuk-link" target="_blank">Apply for a water abstraction or impounding licence guidance (opens in a new tab)</a>.</p>
+      - name: haveAbstractionLicence
+        id: d505d4fe-1fee-445b-a320-5daa793518f5
+        title: Will you need an abstraction licence?
+        type: RadiosField
+        list: 61a1dc23-8f05-4b70-adbe-7fc6cd73e659
+        options:
+          required: true
+        shortDescription: Abstraction licence status
+  # 1.9.1 Abstraction licence consent number, needAbstractionLicenceList=Y
+  - title: Enter abstraction licence number
+    id: 564d13ef-fb34-471c-a4ef-1f7c3ec89b08
+    path: /eligibility-abstraction-licence-number
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: 10415da0-f302-4399-91e0-1f71b9bed224
+    components:
+      - name: abstractionLicenceConsentNumber
+        id: bd8bab26-8688-4aa2-b2cb-813c40781b13
+        title: Enter abstraction licence number
+        hint: You can find this on your abstraction licence issued by the Environment Agency. You can enter more than one licence number separated by commas.
+        type: MultilineTextField
+        options:
+          required: true
+        shortDescription: Abstraction licence  number
+  # 1.9.2 Why licence is not yet secured, needAbstractionLicenceList=N
+  - title: You must have an abstraction licence before you make your first claim
+    id: 811167ae-55fb-4f1f-9d80-6d02ca5182a8
+    path: /eligibility-abstraction-licence-required
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TaskPageController
+    condition: 09696728-b117-4b40-86ca-3a2934761b65
+    config:
+      excludeFromTaskCompletion: true
+    components:
+      - name: abstractionLicenceIsNotYetSecuredInfo
+        id: 395f1100-aed4-4aac-9db0-b99f3b9dd9c1
+        type: Html
+        content: >
+          <p class="govuk-body">You can continue with this application for grant funding.</p>
+          <p class="govuk-body">If you’re invited to stage 2 of the application process, and are successful in being offered a Grant Funding Agreement, you must have the required abstraction licences within 12 months of your Grant Funding Agreement or before making your first claim (if this is earlier).</p>
+          <p class="govuk-body">For more information, read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a>.</p>
+      - name: confirmWillGetAbstractionLicence
+        id: 58391997-766d-4c35-b9dc-639124e0493c
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I will apply for an abstraction licence if required
+        shortDescription: Abstraction licence declaration
+  # 1.10 Score results
+  - title: Your project score
+    id: 338b19d6-9b4d-4204-966f-af1532ef151a
+    path: /project-score-results
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: ScoreResultsTaskPageController
+    config:
+      excludeFromTaskCompletion: true
+      derivedState:
+        stateKeys:
+          - totalScore
+          - sectorScore
+          - scarcityScore
+          - collaborationScore
+          - planningAbstractionScore
+        calculationInputs:
+          - sectorsIrrigated
+          - projectLocated__easting
+          - projectLocated__northing
+          - businessesUsingWater
+          - havePlanningPermission
+          - haveAbstractionLicence
+        requiresAcknowledgement: true
+    components:
+      - name: scoreResultsContent
+        id: f3829f8a-566c-4c05-954a-e82c8d96fd6e
+        type: Html
+        content: >
+          <p class="govuk-body">Your project has scored:</p>
+          <div class="govuk-inset-text">
+            <p class="govuk-body govuk-!-font-size-24 govuk-!-font-weight-bold">{{ context.state.additionalAnswers.totalScore }} out of 100</p>
+          </div>
+          <p class="govuk-body">Based on your answers, you are eligible to apply for this grant and we will consider your application carefully.</p>
+          <p class="govuk-body">You will be competing for funding. Applications will be scored against the funding priorities. The likelihood of your application being successful and being invited to stage 2 of the application process will depend on the number and value of other applications we receive.</p>
+      - name: confirmWantToContinueOnScorePage
+        id: f0bac9e5-4190-4d45-8084-a1bd608ac25a
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I confirm I want to continue with the application based on this project score
+        shortDescription: Declaration
+  # ==========================================
+  # Section 3: Project details and estimated costs
+  # ==========================================
+  # 2.1 Expected project start date
+  - title: Estimated start date
+    id: 3148d911-8680-4bf0-9586-d1d1bf2ce0c7
+    path: /project-details-expected-start-date
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    controller: TaskPageController
+    components:
+      - name: expectedProjectStartDateInfo
+        id: 727aa420-0ba4-4108-b3a8-1719c97a151f
+        type: Html
+        content: >
+          <p class="govuk-body">Tell us when you expect to start work on your project. The earliest date you can enter is March 2027. You cannot start work before you are offered and accept a Grant Funding Agreement.</p>
+          <p class="govuk-body">The date you choose should allow you time to complete the work and submit your final claim by 31 March 2030.</p>
+      - name: expectedProjectStartDate
+        id: a8e20c31-1b47-4a5e-bb54-5b90eb2efcbd
+        title: When do you expect to start the project work?
+        hint: For example, 3 2027
+        type: MonthYearField
+        options:
+          required: true
+          autocomplete: off
+          earliestMonthYear: 2027-03
+          latestMonthYear: 2030-03
+        shortDescription: Estimated start date
+  # 2.2 Items planning to install
+  - title: What are you planning to build or install?
+    id: dbe7eca4-42a3-4a48-823f-9d04041fb7a6
+    path: /project-building-or-installation-details
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    controller: TaskPageController
+    components:
+      - name: itemsPlanningToInstall
+        id: 89c787e6-ae04-4c9d-9613-230479e66af0
+        title: What are you planning to build or install?
+        hint: Select all that apply
+        type: CheckboxesField
+        list: 3603641a-18c4-4adc-b86e-2f341fe9754c
+        options:
+          required: true
+          classes: govuk-radios
+        shortDescription: Type of build or installation
+  # 2.2.1 How many reservoirs?
+  - title: Will your project include more than one reservoir at the same location?
+    id: 9e53e229-caf6-49ad-8b02-6a7fd5c8d258
+    path: /project-details-how-many-reservoirs
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    condition: 3bfc76d5-9009-40dd-8693-4c6cb57a6218
+    controller: TaskPageController
+    components:
+      - name: moreThanOneReservoir
+        id: aa9a130c-590f-40ed-b540-61f0448275ba
+        title: Will your project include more than one reservoir at the same location?
+        hint: You can include up to 5 reservoirs in this application. Where all project items are at the same location and will be delivered together, you can make one application. You may make an additional application for projects that are in different locations.
+        type: YesNoField
+        options:
+          required: true
+          classes: govuk-radios
+        shortDescription: Multiple reservoirs
+  # 2.2.2 Just one reservoir - what type?
+  - title: What type of reservoir are you building?
+    id: 1c348b5c-8b4b-43b1-8e81-70c54b2b3fdd
+    path: /project-details-type-of-reservoir
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    condition: 56e90fa1-80d5-4cc0-b250-ff56f3e881cb
+    controller: TaskPageController
+    components:
+      - name: whatTypeOfReservoir
+        id: edcb53cd-00b5-4bd4-999f-7906ad4cf9d9
+        title: What type of reservoir are you building?
+        type: RadiosField
+        list: 3efec5d9-0126-4e74-8172-8ced65310bb1
+        options:
+          required: true
+        shortDescription: Type of reservoir
+  # 2.2.3 Just one reservoir - how much water?
+  - title: How much water will your reservoir hold?
+    id: 2b6dea2b-f439-422a-936f-bff230e38025
+    path: /project-details-reservoir-water-volume
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    condition: 56e90fa1-80d5-4cc0-b250-ff56f3e881cb
+    controller: TaskPageController
+    components:
+      - name: howMuchWater
+        id: f698c813-7c41-4251-b283-d1bfdaffd0db
+        title: How much water will your reservoir hold?
+        hint: Enter the maximum volume of water your reservoir can hold in cubic metres. Use a whole number without decimals.
+        type: NumberField
+        options:
+          required: true
+          classes: govuk-!-width-one-third
+          format: thousands|suffix
+          suffix: m³
+          autocomplete: off
+          customValidationMessages:
+            any.required: Enter a value in cubic metres
+            number.base: Enter a whole number
+            number.integer: Enter a whole number
+            number.min: Enter a value of 1 cubic metre or more
+            number.max: Enter a value of not more than 1.3 million cubic metres
+        schema:
+          min: 1
+          max: 1300000
+          precision: 0
+        shortDescription: Reservoir volume
+  # 2.2.3 More than one reservoir
+  - title: Reservoir items
+    id: a00a7bd6-9481-4637-904d-11ab5475a3bb
+    path: /project-details-reservoir-details
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    condition: 9464251e-43be-420b-abe6-a70ae0c6001c
+    controller: RepeatPageController
+    repeat:
+      options:
+        name: reservoirItems
+        title: Reservoir
+      schema:
+        min: 1
+        max: 5
+    components:
+      - name: reservoirItemName
+        id: 8fd9f346-5b10-44fc-9ef4-25708fcd260d
+        title: Name of your reservoir
+        hint: For example, North reservoir
+        type: TextField
+        options:
+          required: true
+          customValidationMessages:
+            string.empty: Enter a name for this reservoir
+        schema:
+          max: 100
+        shortDescription: Name of reservoir
+      - name: reservoirItemWhatTypeOfReservoir
+        id: 0412f7a2-7df1-47bb-83ce-cd79a7117ea4
+        title: What type of reservoir are you building?
+        type: RadiosField
+        list: 3efec5d9-0126-4e74-8172-8ced65310bb1
+        options:
+          required: true
+        shortDescription: Type of reservoir
+      - name: reservoirItemHowMuchWater
+        id: c7731629-69f2-4674-8c5a-ebf3f2f51af1
+        title: How much water will your reservoir hold?
+        hint: Enter the maximum volume of water your reservoir can hold in cubic metres. Use a whole number without decimals.
+        type: NumberField
+        options:
+          required: true
+          classes: govuk-!-width-one-third
+          format: thousands|suffix
+          suffix: m³
+          autocomplete: off
+          customValidationMessages:
+            any.required: Enter a value in cubic metres
+            number.base: Enter a whole number
+            number.integer: Enter a whole number
+            number.min: Enter a value of 1 cubic metre or more
+            number.max: Enter a value of not more than 1.3 million cubic metres
+        schema:
+          min: 1
+          max: 1300000
+          precision: 0
+        shortDescription: Reservoir volume
+  # 2.2.4 Water storage volume
+  - title: How much water will your storage tank or tanks hold?
+    id: 4e1b3697-3618-4a0c-8725-0f3d3ab94c3f
+    path: /project-details-water-storage-volume
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    controller: TaskPageController
+    condition: e6490aa6-02d6-4f56-b7ab-b6d6bf3c35f2
+    components:
+      - name: waterStorageCapacity
+        id: eadeafd4-8517-4571-a0cd-80da128e628d
+        title: How much water will your storage tank or tanks hold?
+        hint: Enter the total volume of all the water storage tanks you plan to install in cubic metres. Use a whole number without decimals.
+        type: NumberField
+        options:
+          required: true
+          classes: govuk-!-width-one-third
+          format: thousands|suffix
+          suffix: m³
+          autocomplete: off
+          customValidationMessages:
+            any.required: Enter a value in cubic metres
+            number.base: Enter a whole number
+            number.integer: Enter a whole number
+            number.min: Enter a value of 100 cubic metres or more
+            number.max: Enter a value of not more than 10,000 cubic metres
+        schema:
+          min: 100
+          max: 10000
+          precision: 0
+        shortDescription: Water storage tank volume
+  # 2.2.5 Water distribution length
+  - title: How long will your underground water distribution main be?
+    id: 71096bd3-7a74-43df-9f7f-59fe64cd114b
+    path: /project-details-water-distribution-length
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    controller: TaskPageController
+    condition: 56fd5047-cbbe-4f13-a2d3-6bc964abfd3a
+    components:
+      - name: waterDistributionLength
+        id: c3fb3c6e-da81-4c27-8ed5-bec5df860f7a
+        title: How long will your underground water distribution main be?
+        hint: Enter the planned length in metres. Use a whole number without decimals.
+        type: NumberField
+        options:
+          required: true
+          classes: govuk-!-width-one-third
+          format: thousands|suffix
+          suffix: m
+          autocomplete: off
+          customValidationMessages:
+            any.required: Enter a value in metres
+            number.base: Enter a whole number
+            number.integer: Enter a whole number
+            number.min: Enter a value of 1 metre or more
+            number.max: Enter a value of not more than 100,000 metres
+        schema:
+          min: 1
+          max: 100000
+          precision: 0
+        shortDescription: Length of underground water distribution main
+  # 2.3 Total estimated grant
+  - title: Total estimated grant
+    id: 860a127d-59b1-4d9e-a826-d4020db8b67c
+    path: /project-details-total-estimated-grant
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    controller: TotalEstimatedCostTaskPageController
+    config:
+      excludeFromTaskCompletion: true
+      derivedState:
+        stateKeys:
+          - reservoirs
+          - reservoirCost
+          - distNetworkCostPerUnit
+          - waterDistributionNetworkCost
+          - tanksCostPerUnit
+          - waterTanksCost
+          - totalEstimatedCost
+          - estimatedMaxGrantBeforeReduction
+          - estimatedMaxGrant
+          - minGrantReached
+          - maxGrantReached
+        requiresAcknowledgement: true
+      costs:
+        reservoirClayHighCostPerUnit: 9
+        reservoirClayLowCostPerUnit: 2.25
+        reservoirSyntheticHighCostPerUnit: 11
+        reservoirSyntheticLowCostPerUnit: 2.75
+        distNetworkCostPerUnit: 30
+        tanksCostPerUnit: 71
+        grantMaxRate: 0.4
+    components:
+      - name: totalEstimatedCostInfo
+        id: fa04bbe1-3d80-40dd-b37a-1e8cab335cd6
+        type: Html
+        content: >
+          <div class="govuk-inset-text">
+            <p class="govuk-body govuk-!-font-size-24 govuk-!-font-weight-bold">{{ context.state.additionalAnswers.estimatedMaxGrant | formatCurrency }}</p>
+            <p class="govuk-body">This is the estimated amount you could apply for at stage 2.</p>
+          </div>
+          <h2 class="govuk-heading-m">How your total estimated grant was calculated</h2>
+          <p class="govuk-body">Grants are based on reference costs to work out the maximum grant amount you could get. Reference costs are based on the expected average cost for each item. The maximum grant available is £300,000.</p>
+          <p class="govuk-body">If you’re invited to apply for stage 2, and are successful in being offered a Grant Funding Agreement, the grant you can claim for eligible items will be the lower of 40% of the reference costs or 40% of your actual invoiced costs at claim stage.</p>
+          <p class="govuk-body">For more information, read the <a href="https://www.gov.uk/government/publications/water-management-grant-round-3" class="govuk-link" target="_blank">Water Management grant round 3 guidance (opens in a new tab)</a></p>
+          <h2 class="govuk-heading-m">Estimated costs</h2>
+          <table class="govuk-table">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header govuk-!-width-one-quarter">Item</th>
+                <th scope="col" class="govuk-table__header">Details</th>
+                <th scope="col" class="govuk-table__header govuk-table__header--numeric govuk-!-width-one-quarter">Estimated cost</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              {% if itemsPlanningToInstall contains "RESERVOIR" %}
+                {% for reservoir in context.state.additionalAnswers.reservoirs %}
+                  <tr class="govuk-table__row">
+                    <td class="govuk-table__cell">{{ reservoir.name | default: 'Reservoir' }}</td>
+                    <td class="govuk-table__cell">{{ reservoir.type | capitalize }} lined<br/>{{ reservoir.size | formatThousands }} cubic metres at {{ reservoir.reservoirHighCostPerUnit | formatCurrency }} per cubic metre for the first 10,000 cubic metres, with any additional volume charged at {{ reservoir.reservoirLowCostPerUnit | formatCurrency }} per cubic metre</td>
+                    <td class="govuk-table__cell govuk-table__cell--numeric">{{ reservoir.cost | formatCurrency }}</td>
+                  </tr>
+                {% endfor %}
+              {% endif %}
+              {% if itemsPlanningToInstall contains "WATER_STORAGE_TANKS" %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Water storage tank(s)</td>
+                  <td class="govuk-table__cell">{{ waterStorageCapacity | formatThousands }} cubic metres at {{ context.state.additionalAnswers.tanksCostPerUnit | formatCurrency }} per cubic metre</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">{{ context.state.additionalAnswers.waterTanksCost | formatCurrency }}</td>
+                </tr>
+              {% endif %}
+              {% if itemsPlanningToInstall contains "WATER_DISTRIBUTION_NETWORK" %}
+                <tr class="govuk-table__row">
+                  <td class="govuk-table__cell">Water distribution network</td>
+                  <td class="govuk-table__cell">{{ waterDistributionLength | formatThousands }} metres at {{ context.state.additionalAnswers.distNetworkCostPerUnit | formatCurrency }} per metre</td>
+                  <td class="govuk-table__cell govuk-table__cell--numeric">{{ context.state.additionalAnswers.waterDistributionNetworkCost | formatCurrency }}</td>
+                </tr>
+              {% endif %}
+              <tr class="govuk-table__row">
+                <th scope="row" class="govuk-table__header" colspan="2">Total estimated cost</th>
+                <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold">{{ context.state.additionalAnswers.totalEstimatedCost | formatCurrency }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <h2 class="govuk-heading-m govuk-!-margin-bottom-0">Estimated grant</h2>
+          <table class="govuk-table govuk-!-margin-bottom-0">
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row" style="border: none;">
+                <td class="govuk-table__cell govuk-!-width-one-quarter" style="border: none;">Total estimated grant</td>
+                <td class="govuk-table__cell" style="border: none;">
+                  40% of {{ context.state.additionalAnswers.totalEstimatedCost | formatCurrency }}<br>
+                  {% if context.state.additionalAnswers.maxGrantReached %}
+                    <span class="govuk-hint govuk-body-s govuk-!-margin-bottom-0" style="display: block;">
+                      The maximum grant available is £300,000
+                    </span>
+                  {% endif %}
+                </td>
+                <td class="govuk-table__cell govuk-table__cell--numeric govuk-!-font-weight-bold govuk-!-width-one-quarter" style="border: none;">{{ context.state.additionalAnswers.estimatedMaxGrant | formatCurrency }}</td>
+              </tr>
+            </tbody>
+          </table>
+          <hr class="govuk-section-break govuk-section-break--visible govuk-!-margin-bottom-6">
+      - name: understandNoGuaranteedSuccessOnEstimatedCostPage
+        id: 84fb0266-50c0-416f-a90a-99fa05a32a47
+        title: Confirm
+        type: DeclarationField
+        options:
+          required: true
+          declarationConfirmationLabel: I understand there is no guarantee that my application will be successful
+        shortDescription: Declaration
+  # See EXTRA PAGES for min grant not reached exit page
+  # ============================================
+  # Section 4: Check and submit your application
+  # ============================================
+  # 3.1 Check your answers
+  - title: Check your answers
+    id: cf85d581-89a5-46dc-85e2-0012d7d009f6
+    path: /summary
+    section: 4baa5093-d1c9-4cfc-a21d-e281233a5ba6
+    controller: CheckResponsesPageController
+    config:
+      width: full
+      derivedStatePages:
+        - /project-score-results
+        - /project-details-total-estimated-grant
+      additionalSections:
+        - page: /project-score-results
+          items:
+            - title: Project score
+              stateValue: additionalAnswers.totalScore
+        - page: /project-details-total-estimated-grant
+          items:
+            - title: Estimated grant
+              stateValue: additionalAnswers.estimatedMaxGrant
+              format: currency:gbp
+  - title: You have reached the end of stage 2
+    id: f60cef19-0503-496b-970a-02f44770d3c3
+    path: /end-of-stage-2
+    section: 4baa5093-d1c9-4cfc-a21d-e281233a5ba6
+    controller: TerminalPageController
+    components:
+      - name: endOfStageTwoInfo
+        id: 713b5edb-c39d-47fd-a332-c2d0747cc41c
+        type: Html
+        content: >
+          <p class="govuk-body">You cannot submit stage 2 yet.</p>
+          <p class="govuk-body"><a href="/water-management/task-list" class="govuk-link">Return to the task list</a></p>
+  # ==========================================
+  # Landing page for return to customer
+  # ==========================================
+
+  # =======================================================
+  # EXTRA PAGES, only accessible via custom exit conditions
+  # =======================================================
+  # 1.2.1 EXIT eligibility-project-location when location is not in England
+  - title: Your project must be in England
+    id: f02bdef8-d74f-44f8-b9fa-09b73f068e03
+    path: /exit-eligibility-project-location # don't change this without changing grants-ui LocationValidateController.getNextPath
+    section: 2e4ea269-7f26-4380-9303-cd2947858b95
+    controller: TerminalPageController
+    components:
+      - name: whereProjectLocatedNotInEnglandInfo
+        id: b554e1e7-ee4b-4ef3-99a5-8ff7fb58880c
+        type: Html
+        content: >
+          <p class="govuk-body">You cannot apply for this grant because you have selected a location that is not in England.</p>
+          <p class="govuk-body">If your project is in England, <a href="/water-management/eligibility-project-location" class="govuk-link">return to the map page</a> and select the correct location.</p>
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+  # 2.3.1 EXIT project-details-total-estimated-grant: when minGrantReached=false
+  - title: Your project costs are too low to qualify for a grant
+    id: c27d1563-810a-4acb-ae76-12069716c6f2
+    path: /exit-project-details-total-estimated-grant # don't change this without changing grants-ui TotalEstimatedCostController.getNextPath
+    section: 4bdc24f0-0df2-4ac8-ad10-56cf3ebe65f7
+    controller: TerminalPageController
+    components:
+      - name: totalEstimatedCostMinNotReachedInfo
+        id: c749d801-d9ae-4e80-84fe-8ada42a0f916
+        type: Html
+        content: >
+          {% if itemsPlanningToInstall.size == 1 and itemsPlanningToInstall contains "WATER_STORAGE_TANKS" %}
+            <p class="govuk-body">The minimum grant you can apply for is £15,000.</p>
+          {% else %}
+            <p class="govuk-body">The minimum grant you can apply for is £35,000.</p>
+          {% endif %}
+          <p class="govuk-body"><a href="https://www.gov.uk/find-funding-for-land-or-farms" class="govuk-link" target="_blank">Check what other grants you may be eligible for (opens in a new tab)</a></p>
+
+lists:
+  - title: Type of company or organisation list
+    id: 8f346617-c687-4f81-9a90-c55e896d8918
+    name: typeOfCompanyOrOrganisationList
+    type: string
+    items:
+      - text: Charitable incorporated organisation
+        value: CHARITABLE_INCORPORATED_ORGANISATION
+        id: a7ecb405-5c5b-4aed-ab2f-036eb8d1b039
+      - text: Charitable trust
+        value: CHARITABLE_TRUST
+        id: 0e5587a2-0307-4847-a1a9-cce6a1de33b1
+      - text: Community interest company
+        value: COMMUNITY_INTEREST_COMPANY
+        id: d36a5b05-1ee6-41c7-908f-9f1ae48b06fc
+      - text: Government (central)
+        value: GOVERNMENT_CENTRAL
+        id: 65608af4-75ac-42dd-bb17-1755ac25cdd2
+      - text: Government (local)
+        value: GOVERNMENT_LOCAL
+        id: d5b30208-fecc-4253-b68a-911c1fc6f728
+      - text: Limited liability partnership
+        value: LIMITED_LIABILITY_PARTNERSHIP
+        id: 068f10db-bbc2-4256-9bc5-205016621f59
+      - text: Limited partnership
+        value: LIMITED_PARTNERSHIP
+        id: 5da95c6a-3f04-4433-bfa6-638b2215c26d
+      - text: Partnership
+        value: PARTNERSHIP
+        id: 8c2f2981-71e7-4287-8f49-bf816f11b5ec
+      - text: Private limited company
+        value: PRIVATE_LIMITED_COMPANY
+        id: 660598ef-0ec6-476d-ac4f-8614804cabf1
+      - text: Public limited company
+        value: PUBLIC_LIMITED_COMPANY
+        id: e097c5ac-bdc1-4346-b8fa-59f10dd4aa45
+      - text: Sole proprietorship
+        value: SOLE_PROPRIETORSHIP
+        id: d0b2bd86-b85b-4e4b-a21a-00514a64d5dd
+      - text: The Crown
+        value: THE_CROWN
+        id: e5730c25-62b5-4ba7-a750-9505d1e27640
+      - text: Unlimited company
+        value: UNLIMITED_COMPANY
+        id: 11e6e978-cf26-4ff9-a620-796406cc5868
+  - title: Crops irrigated using water list
+    id: 2f9b1352-5fb8-4854-9504-55d2d3aaef2b
+    name: cropsIrrigatedUsingWaterList
+    type: string
+    items:
+      - text: Arable crops
+        description: 'For example: wheat, barley, oats, oilseed rape, field beans, combining peas, sugar beet'
+        value: ARABLE
+        id: 3628398b-227e-4d01-bf4b-8e27ff60f44b
+      - text: Field-scale edible crops (grown outdoors)
+        description: 'For example: potatoes, vining peas, carrots, parsnips, pumpkins, broccoli, cauliflower, cabbage, onions, lettuce, herbs'
+        value: FIELD_SCALE_VEGETABLES
+        id: 4712ee04-5fff-40ae-b4b6-6dd5e9248af6
+      - text: Forestry nursery stock
+        description: 'For example: tree seedlings, transplants, planting stock grown for forestry or woodland creation'
+        value: FOREST_NURSERY
+        id: 921023be-bc4b-43cb-9e66-ce93ed01ebb3
+      - text: Grass and forage crops
+        description: 'For example: grass for grazing or silage, forage maize, clover, lucerne, commercial turf'
+        value: GRASS_FEEDING_LIVESTOCK_COMMERCIAL_TURF
+        id: 99cc33c8-8456-44aa-a902-801721ca64d1
+      - text: Ornamentals
+        description: 'For example: bulbs, flowers, bedding plants, pot plants, shrubs, hardy ornamental nursery stock'
+        value: ORNAMENTALS
+        id: c606c21f-0af1-474b-8775-5ec0da443c4d
+      - text: Protected edible crops (grown under glass or polytunnel)
+        description: 'For example: tomatoes, cucumbers, peppers, aubergines, salad leaves, herbs, spices'
+        value: PROTECTED_EDIBLE_CROPS
+        id: b26f9df8-d6d8-4847-b5b8-aa209f3b679b
+      - text: Soft and cane fruit
+        description: 'For example: strawberries, raspberries, blueberries, blackberries, blackcurrants, redcurrants, gooseberries'
+        value: SOFT_AND_CANE_FRUIT
+        id: 8e3354c9-d48d-4062-8d6e-e25fbc490ed0
+      - text: Top, stone fruit and vines
+        description: 'For example: apples, pears, cherries, plums, grapes'
+        value: TOP_AND_STONE_FRUIT
+        id: 1de2f44f-cfd1-4398-9464-49fecc220dc8
+      - text: None of these crop categories apply to my project
+        value: SOMETHING_ELSE
+        id: e6c2cae7-2d8d-4f60-b96d-ef1aff5ecb26
+  - title: Already started work list
+    id: 77ef12ce-c052-4163-83dc-1809a31b0677
+    name: alreadyStartedWorkList
+    type: string
+    items:
+      - text: I have not started work
+        value: NO_WORK_YET
+        id: ee311d3f-4c3e-4180-850a-90493d6c5932
+      - text: I’ve only started preparatory work
+        description: For example having discussions with suppliers or applying for planning permission
+        value: YES_PREPARATORY_WORK
+        id: c1121da3-6454-4bc3-befa-31cfe2737ec7
+      - text: I’ve started work
+        description: For example digging, signing contracts or placing orders
+        value: YES_PROJECT_WORK
+        id: d687c438-abc9-417f-b6d3-0f87b42ded40
+  - title: Organisation eligible list
+    id: 843a245c-7daf-4dd3-95cf-e031947f4a45
+    name: organisationEligibleList
+    type: string
+    items:
+      - text: Yes, I confirm my organisation is eligible to apply
+        value: Y
+        id: 4e8c2775-a2fe-4fe4-b27f-e75c256f02f1
+      - text: No, my organisation is not eligible to apply
+        value: N
+        id: be119369-ad61-43d1-95e0-742e9aff23e1
+  - title: Organisation type list
+    id: 5866a88f-e150-4590-abfc-a710cb69cdb7
+    name: organisationTypeList
+    type: string
+    items:
+      - text: Landowner farmer or grower
+        description: You will own and maintain the project items. You will use the project items and water for irrigating your crops. Other farmers and growers may also use the project items and water for irrigating their crops.
+        value: LANDOWNER_OWNER_OCCUPIER
+        id: fae59336-1be9-4978-9407-7a01aec6eb05
+      - text: Landowner landlord (not a farmer or grower)
+        description: You will own and maintain the project items. Your tenants or other farmers and growers will use the project items and water for irrigating their crops.
+        value: LANDOWNER_LANDLORD
+        id: 89102fed-baf1-42c0-8b57-54135c4fe03a
+      - text: Tenant farmer or grower
+        description: You will own and maintain the project items. You will use the project items and water for irrigating your crops. Other farmers and growers may also use the project items and water for irrigating their crops.
+        value: TENANT
+        id: bcc68291-781e-464f-afcc-f6b64c6d48b4
+      - text: Water management company
+        description: A business formed by a group of farmers, growers and landowners who will work together to store and transfer water for crop irrigation. The business is the owner or tenant of the land where the project items are located. They will own and maintain the project items and will provide water to farmers and growers for irrigating their crops.
+        value: WATER_MANAGEMENT_COMPANY
+        id: 39a317ad-9816-47a5-b46c-60e00dafab78
+      - text: None of the above
+        value: NONE_OF_THE_ABOVE
+        id: 1ceaa69e-45a6-4d00-b0c6-529b5677bb80
+  - title: Where water will come from list
+    id: 592722f0-079c-4d6e-a353-f878a6a77afc
+    name: whereWaterWillComeFromList
+    type: string
+    items:
+      - text: A surface water source (for example a river or stream)
+        value: SURFACE_WATER_ABSTRACTION_FOR_STORAGE
+        id: ee112145-0d70-48a5-8353-b0387af279d8
+      - text: Rainwater harvesting
+        value: RAINWATER_HARVESTING
+        id: dbc23043-1d10-4825-aa70-2af64ad3278e
+      - text: A groundwater source (for example a borehole or aquifer)
+        value: BOREHOLE_AQUIFER
+        id: 11d74b92-3bf0-4e00-b4c0-e154efe2a15d
+      - text: A different water source
+        value: SOMETHING_ELSE
+        id: 81722ca1-fc6e-497a-b951-bf8803e86982
+  - title: Need planning permission list
+    id: 916aa9f2-f100-4828-938f-7b85f82e223b
+    name: needPlanningPermissionList
+    type: string
+    items:
+      - text: Yes, all planning permission is in place
+        value: Y
+        id: fe81e54e-48e8-4210-85af-c8a41826f3db
+      - text: I have confirmation from my local planning authority that I do not need planning permission
+        value: NN
+        id: f7b0606a-4b45-482b-b0e3-44a782ba0f94
+      - text: No, I need to apply (or check if I need planning permission)
+        value: N
+        id: 9f43e74c-52a9-43b1-a260-ec131f844c33
+      - text: I do not need planning permission because I’m only installing an underground distribution main
+        value: NNDM
+        id: 83446528-8421-45ff-801d-5169ef934f22
+  - title: Need abstraction licence list
+    id: 61a1dc23-8f05-4b70-adbe-7fc6cd73e659
+    name: needAbstractionLicenceList
+    type: string
+    items:
+      - text: I already have a licence
+        value: Y
+        id: a2983413-2ce5-4dce-a37c-e73538aca4e0
+      - text: I need a licence but I do not have it yet
+        value: N
+        id: d8487a43-0034-4a15-93e6-8917fd5b290e
+      - text: I do not need an abstraction licence for my project because I will, for example, fill the reservoir with harvested rainwater or only abstract less than 20 cubic metres per day, in accordance with Environment Agency guidance
+        value: NN
+        id: 4855cb59-9f23-4dd4-afa7-59c2193686b4
+  - title: How many businesses will use the water
+    id: fc68c387-9873-41c2-abda-dd14e4d7f190
+    name: howManyBusinessesWillUseTheWaterList
+    type: string
+    items:
+      - text: None
+        value: ONE
+        id: 8edb9ec5-fd91-4104-abe9-98a83d775f6b
+      - text: 1 to 4
+        value: TWO_TO_FOUR
+        id: 7812ce09-98ce-4344-91c3-4b40000cac5e
+      - text: 5 or more
+        value: FIVE_OR_MORE
+        id: 37741365-4d63-4016-9d88-9d83be2da30e
+  - title: Items planning to install list
+    id: 3603641a-18c4-4adc-b86e-2f341fe9754c
+    name: itemsPlanningToInstallList
+    type: string
+    items:
+      - text: Irrigation water storage reservoir
+        value: RESERVOIR
+        id: 928dff86-64e1-4bb3-9a42-5c30ea3e33d3
+      - text: Above-ground water storage tanks
+        value: WATER_STORAGE_TANKS
+        id: 9778eb1a-1081-484b-a640-be9c2a977483
+      - text: Underground water distribution main
+        value: WATER_DISTRIBUTION_NETWORK
+        id: c439b13a-e6a0-4de0-9381-c9f518a05d77
+  - title: Reservoir type list
+    id: 3efec5d9-0126-4e74-8172-8ced65310bb1
+    name: reservoirTypeList
+    type: string
+    items:
+      - text: Clay lined
+        value: clay
+        id: 424104a1-9b24-46fb-9aab-83971a89b674
+      - text: Synthetic lined
+        value: synthetic
+        id: c6cfb705-6ebc-4fca-bec8-026bdb137d23
+
+conditions:
+  # Type of business -> company
+  - id: 56b925e9-7966-4a45-902f-4ffe81666e92
+    displayName: yourLegalStatusCompany
+    items:
+      - id: 9e8e1a21-ef4f-4665-bcf2-2660cf8ff137
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: d36a5b05-1ee6-41c7-908f-9f1ae48b06fc
+      - id: ca0b2f11-929d-4aac-913b-df8ff55002e7
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: 068f10db-bbc2-4256-9bc5-205016621f59
+      - id: cb967966-0eb2-4e09-8b7c-4931b46f23bb
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: 5da95c6a-3f04-4433-bfa6-638b2215c26d
+      - id: 1de14883-86f8-470e-a74c-c8158c4b2097
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: 660598ef-0ec6-476d-ac4f-8614804cabf1
+      - id: 9c7973e0-17f3-46a3-91d4-ef6cd3b5c8fa
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: e097c5ac-bdc1-4346-b8fa-59f10dd4aa45
+      - id: b13e3cd7-a4ea-4837-a8ae-addd9366a072
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: 11e6e978-cf26-4ff9-a620-796406cc5868
+    coordinator: or
+  # Type of business -> charity
+  - id: cf1dd723-cec6-4b42-b6e6-388da167c64a
+    displayName: yourLegalStatusCharity
+    items:
+      - id: 66703411-9f4b-4a5d-8143-d5167dfdeb13
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: a7ecb405-5c5b-4aed-ab2f-036eb8d1b039
+      - id: 78fce9de-1ee8-4769-9be8-5241800427be
+        componentId: b9cde709-a704-40fd-8ee1-66ce65d2ce8f
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 8f346617-c687-4f81-9a90-c55e896d8918
+          itemId: 0e5587a2-0307-4847-a1a9-cce6a1de33b1
+    coordinator: or
+  # Crops irrigated is something else -> exit page
+  - id: 2f12d331-0fe4-495c-820c-e085f1cc23c9
+    displayName: sectorsIrrigatedOnlySomethingElse
+    items:
+      - id: 40d125f8-c2b7-41a5-af95-2f1034aee61e
+        componentId: 64670a4f-50a3-4d22-bbaf-dbdb12d3ef96
+        operator: contains
+        type: ListItemRef
+        value:
+          listId: 2f9b1352-5fb8-4854-9504-55d2d3aaef2b
+          itemId: e6c2cae7-2d8d-4f60-b96d-ef1aff5ecb26
+  # Work started yet is begun work -> exit page
+  - id: c409ee45-aa41-4b6d-bb22-fe6dfaa705a9
+    displayName: workStartedYetBegunWork
+    items:
+      - id: 184c1802-9ec2-41ef-89c8-53d2c07def75
+        componentId: 8762a470-54ef-4844-9da5-8a6304462017
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 77ef12ce-c052-4163-83dc-1809a31b0677
+          itemId: d687c438-abc9-417f-b6d3-0f87b42ded40
+  # Eligible organisation yes -> exit page
+  - id: dd4df5c3-6e65-4c16-ba67-268ca213351f
+    displayName: eligibleOrganisationYes
+    items:
+      - id: 5f03b7ba-56c2-4024-b122-9a3b312aacf2
+        componentId: bff2003f-80dd-4df1-bc85-0b7126a5da51
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 843a245c-7daf-4dd3-95cf-e031947f4a45
+          itemId: be119369-ad61-43d1-95e0-742e9aff23e1
+  # Organisation type tenant -> what you need to do page
+  - id: 59e462ec-c415-44ed-9058-a8aa7bb45c9f
+    displayName: organisationTypeTenant
+    items:
+      - id: 1ba50aa2-0839-42c2-8024-ee0bc5596bd6
+        componentId: 902aa94f-02e3-4494-8309-703e19286a5b
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 5866a88f-e150-4590-abfc-a710cb69cdb7
+          itemId: bcc68291-781e-464f-afcc-f6b64c6d48b4
+  # Organisation type landlord -> what you need to do page
+  - id: a188ef67-712c-4dc4-8ff2-a8081dba1a13
+    displayName: organisationTypeLandlord
+    items:
+      - id: f37a3b10-83fb-4bca-a7ca-2d0c342f71ca
+        componentId: 902aa94f-02e3-4494-8309-703e19286a5b
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 5866a88f-e150-4590-abfc-a710cb69cdb7
+          itemId: 89102fed-baf1-42c0-8b57-54135c4fe03a
+  # Organisation type water company -> what you need to do page
+  - id: 6660f243-2c32-4e26-8854-9b8261efb05c
+    displayName: organisationTypeWaterCompany
+    items:
+      - id: 574f2f56-1c84-4ffd-a8a3-3d2126b61e7c
+        componentId: 902aa94f-02e3-4494-8309-703e19286a5b
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 5866a88f-e150-4590-abfc-a710cb69cdb7
+          itemId: 39a317ad-9816-47a5-b46c-60e00dafab78
+  # Organisation type is landowner landlord OR water management company
+  - id: cbdfe52f-77c5-4c25-9a56-7b9686750058
+    displayName: landlordOrWaterManagementCompany
+    items:
+      - id: deebfa79-b3fa-4ce4-8f2c-a5f3c0433404
+        componentId: 902aa94f-02e3-4494-8309-703e19286a5b
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 5866a88f-e150-4590-abfc-a710cb69cdb7
+          itemId: 89102fed-baf1-42c0-8b57-54135c4fe03a
+      - id: 1a695790-8a6b-43bf-a567-d3853f1b74d4
+        componentId: 902aa94f-02e3-4494-8309-703e19286a5b
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 5866a88f-e150-4590-abfc-a710cb69cdb7
+          itemId: 39a317ad-9816-47a5-b46c-60e00dafab78
+    coordinator: or
+  # Organisation type is None of the above -> exit page
+  - id: 8c50e1ac-8339-455b-995e-9a2707383862
+    displayName: noneOfTheAbove
+    items:
+      - id: b7e68d9e-6722-46fb-a1ab-dad3af3596c4
+        componentId: 902aa94f-02e3-4494-8309-703e19286a5b
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 5866a88f-e150-4590-abfc-a710cb69cdb7
+          itemId: 1ceaa69e-45a6-4d00-b0c6-529b5677bb80
+  # Other businesses using the water are zero
+  - id: fead8009-a163-4ed2-9f57-d0fa88c07f0c
+    displayName: notSharingWaterWithOtherBusinesses
+    items:
+      - id: f685944f-c634-4d7d-b31b-0e289e90a719
+        componentId: 62d9b0ec-8238-4705-b2c3-74b7975deca6
+        operator: is
+        type: ListItemRef
+        value:
+          listId: fc68c387-9873-41c2-abda-dd14e4d7f190
+          itemId: 8edb9ec5-fd91-4104-abe9-98a83d775f6b
+  # Landowner landlord OR water management company, and they're not sharing the water -> exit page
+  - id: f3edbae3-adf9-458b-a94b-09a894f696e3
+    displayName: landlordOrWaterManCompanyAndNotSharingTheWater
+    items:
+      - id: 2ffdfd6e-ec98-4076-8010-ba2a3e33825b
+        conditionId: cbdfe52f-77c5-4c25-9a56-7b9686750058
+      - id: 20810cfd-691c-4947-8e85-155de1bff7b4
+        conditionId: fead8009-a163-4ed2-9f57-d0fa88c07f0c
+    coordinator: and
+  # Where water will come from includes something else -> exit page
+  - id: 18f59afd-59d5-4335-b178-c5d8e3fcbe48
+    displayName: whereWaterWillComeFromOnlySomethingElse
+    items:
+      - id: a2f499a7-8a36-40a7-b267-1e404c52d55f
+        componentId: f9e2b300-f9c9-4f8d-9422-25168b29c0dc
+        operator: contains
+        type: ListItemRef
+        value:
+          listId: 592722f0-079c-4d6e-a353-f878a6a77afc
+          itemId: 81722ca1-fc6e-497a-b951-bf8803e86982
+  # Planning permission secured
+  - id: c7000e9a-5415-4b96-b721-5b0fa7724f48
+    displayName: planningPermissionSecured
+    items:
+      - id: 5ccc43e2-4183-4ac8-bff3-3c65cc3b9651
+        componentId: bcad5082-c653-4ad3-833c-31202234bb88
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 916aa9f2-f100-4828-938f-7b85f82e223b
+          itemId: fe81e54e-48e8-4210-85af-c8a41826f3db
+  # Planning permission not secured
+  - id: 2617b5f4-2479-47d0-92ec-4480b96546a2
+    displayName: planningPermissionNotSecured
+    items:
+      - id: fdae78ad-e453-413b-8766-5fb6fae944d5
+        componentId: bcad5082-c653-4ad3-833c-31202234bb88
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 916aa9f2-f100-4828-938f-7b85f82e223b
+          itemId: 9f43e74c-52a9-43b1-a260-ec131f844c33
+  # Abstraction licence secured
+  - id: 10415da0-f302-4399-91e0-1f71b9bed224
+    displayName: abstractionLicenceSecured
+    items:
+      - id: 757d5539-2e0b-4f6e-aaf8-59a70d31204c
+        componentId: d505d4fe-1fee-445b-a320-5daa793518f5
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 61a1dc23-8f05-4b70-adbe-7fc6cd73e659
+          itemId: a2983413-2ce5-4dce-a37c-e73538aca4e0
+  # Abstraction licence not secured
+  - id: 09696728-b117-4b40-86ca-3a2934761b65
+    displayName: abstractionLicenceNotSecured
+    items:
+      - id: 47d326a0-14dc-4bf2-bc39-97d53c19f3cc
+        componentId: d505d4fe-1fee-445b-a320-5daa793518f5
+        operator: is
+        type: ListItemRef
+        value:
+          listId: 61a1dc23-8f05-4b70-adbe-7fc6cd73e659
+          itemId: d8487a43-0034-4a15-93e6-8917fd5b290e
+  # Project delivers reservoir
+  - id: 3bfc76d5-9009-40dd-8693-4c6cb57a6218
+    displayName: projectDeliversReservoir
+    items:
+      - id: 05374306-a4bf-4cf4-8c37-a1d2725e31d8
+        componentId: 89c787e6-ae04-4c9d-9613-230479e66af0
+        operator: contains
+        type: ListItemRef
+        value:
+          listId: 3603641a-18c4-4adc-b86e-2f341fe9754c
+          itemId: 928dff86-64e1-4bb3-9a42-5c30ea3e33d3
+  # Project delivers reservoir - only one
+  - id: 56e90fa1-80d5-4cc0-b250-ff56f3e881cb
+    displayName: moreThanOneReservoirNo
+    items:
+      - id: ed5c814f-7ed0-43d8-8c94-6fc6de661888
+        componentId: aa9a130c-590f-40ed-b540-61f0448275ba
+        operator: is
+        type: BooleanValue
+        value: false
+  # Project delivers reservoir - more than one
+  - id: 9464251e-43be-420b-abe6-a70ae0c6001c
+    displayName: moreThanOneReservoirYes
+    items:
+      - id: 00ce6b30-afaf-4ea3-8429-9bf92e45cf1d
+        componentId: aa9a130c-590f-40ed-b540-61f0448275ba
+        operator: is
+        type: BooleanValue
+        value: true
+  # Project delivers water distribution main
+  - id: 56fd5047-cbbe-4f13-a2d3-6bc964abfd3a
+    displayName: projectDeliversWaterDistributionNetwork
+    items:
+      - id: 2e3d50b3-caaa-4274-b97e-317e9ded8448
+        componentId: 89c787e6-ae04-4c9d-9613-230479e66af0
+        operator: contains
+        type: ListItemRef
+        value:
+          listId: 3603641a-18c4-4adc-b86e-2f341fe9754c
+          itemId: c439b13a-e6a0-4de0-9381-c9f518a05d77
+  # Project delivers water storage tank(s)
+  - id: e6490aa6-02d6-4f56-b7ab-b6d6bf3c35f2
+    displayName: projectDeliversWaterStorageTanks
+    items:
+      - id: 06f546c9-25de-4e9a-bf8c-5c73c52ae135
+        componentId: 89c787e6-ae04-4c9d-9613-230479e66af0
+        operator: contains
+        type: ListItemRef
+        value:
+          listId: 3603641a-18c4-4adc-b86e-2f341fe9754c
+          itemId: 9778eb1a-1081-484b-a640-be9c2a977483
+
+startPage: /check-details
+schema: 2
