@@ -1,6 +1,6 @@
 {
   "name": "grants-config-water-management",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "grants-config-water-management",
   "main": "src/index.js",
   "type": "module",
