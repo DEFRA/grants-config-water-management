@@ -132,6 +132,19 @@
                     "href": "$.compareHref",
                     "target": "_blank",
                     "classes": "govuk-link"
+                  },
+                  {
+                    "component": "conditional",
+                    "condition": "$.csvHref",
+                    "whenTrue": [
+                      { "component": "text", "text": " or " },
+                      {
+                        "component": "url",
+                        "text": "Download as a CSV",
+                        "href": "$.csvHref",
+                        "classes": "govuk-link"
+                      }
+                    ]
                   }
                 ]
               }
@@ -301,6 +314,12 @@
               ]
             }
           ]
+        },
+        "csv": {
+          "filename": "compare-sbi-{groupKey}.csv",
+          "caseColumnHeading": "Case {caseRef}",
+          "fixedColumns": ["Section", "Question"],
+          "emptyValue": "Not asked"
         }
       }
     }
